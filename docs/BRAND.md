@@ -105,13 +105,15 @@ It must feel like a **sister** of Kashas Royal (the client's favourite): ivory b
 - **Display: "Bodoni Moda", bold** (Google Fonts, variable, use the optical size axis). **Weight 700** for display, H1 and H2; **600** for H3 and smaller (client asked for more weight, Dec 2026). High-contrast and royal, with the feel of a printed menu card. Use the *italic* for one emotive word per headline, e.g. "You host the *gathering*."
 - **Body & UI: "Hanken Grotesk"** (Google Fonts). Clean, warm and very readable on mobile.
 - **Eyebrows/labels:** Hanken Grotesk, uppercase, 12–13px, letter-spacing 0.2em. Use `--color-gold-deep` on light backgrounds and `--color-gold`/`--color-saffron` on dark ones. This echoes the spaced capitals of the client's printed menu.
-- **Word ornament (approved):** *taste · tradition · service* (Urdu ذائقہ · روایت · تواضع) in Urdu, Punjabi (Gurmukhi), Hindi, Bengali, Pashto, Sindhi, Tamil and Sinhala, set small and faint. Words live in `src/data/words.ts`; fonts are Noto scripts loaded only by `<WordOrnament>`. Decorative only, never content. Translations other than Urdu need a native-speaker check.
+- **Word ornament (approved):** *taste · tradition · service* (Urdu ذائقہ · روایت · تواضع) in Urdu, Punjabi (Gurmukhi), Hindi, Bengali, Pashto, Sindhi, Tamil and Sinhala, set small and faint, as a field behind the hero headline. Words live in `src/data/words.ts`; fonts are Noto scripts loaded only by `<WordOrnament>`. Decorative only, never content. Translations other than Urdu need a native-speaker check.
 
 **Type scale (fluid with clamp):** Display XL 56–112px, H1 44–80px, H2 34–56px, H3 22–28px, Body 17–18px (line-height 1.65), Small 14px. Headlines use line-height 1.0–1.1 and slight negative tracking.
 
 ### Shape, texture & motifs
 
-- **Thali frames (replace the arch, Dec 2026):** food is shown from above in a beaded brass (or clay) thali. The signature is the **doily thali**: the thali on a scalloped lace doily. Variants in `src/components/ui/PlateFrame.tsx`: `Plate`, `DoilyThali`, `LeafThali` (on a banana leaf), `WaveCard` (photo ending in a soft wave) and `CapsuleCard` (tall stadium card, thali at the top). Overhead photos work best.
+- **Thali frames (replace the arch, Dec 2026):** food is shown from above in a beaded brass (or clay) thali. The signature is the **doily thali**: the thali on a scalloped lace doily. Variants in `src/components/ui/PlateFrame.tsx`: `Plate`, `DoilyThali`, `LeafThali` (on a banana leaf), `DishThali` and `CapsuleCard` (tall stadium card, thali at the top). Overhead photos work best.
+  - **Where each goes (client, Dec 2026):** one dish shown in detail → `DishThali`, which puts **vegetarian dishes on the banana leaf** and everything else on the **doily**. The menu shown as a list of dishes (menu builder, menu preview, live-stations rail) → **`CapsuleCard`**, with a banana leaf under vegetarian dishes. The wave card was not chosen.
+  - Only ~14 of the 180 dishes have photos. Default until more arrive: capsule cards for photographed dishes, at the head of their course; the rest as compact menu lines with diet seals. A dish moves up to a capsule as soon as its photo is added to `src/lib/images.ts`.
 - **Gold hairline rule:** a short 64px centred gold line between sections and menu courses, taken from the client's printed menu.
 - **Jaali lattice:** an original, geometric lattice SVG pattern at 4–6% opacity on dark sections only.
 - **Subtle paper grain** on parchment sections (CSS noise, around 3% opacity).
@@ -140,7 +142,7 @@ It must feel like a **sister** of Kashas Royal (the client's favourite): ivory b
 3. **Course timeline** on the home page: a vertical gold line running from *Welcome drinks → Canapés → Starters → Mains → Dessert → Chai*, like the evening unfolding, with a photo at each stop.
 4. **Family of venues strip:** three venue cards with their crests/names, linking out to sister sites, to show heritage and scale.
 5. **Service-area map:** a simple stylised SVG of London & Essex with the two kitchens marked (Romford and Croydon) and a soft gold radius. No heavy map library.
-6. **Word ornament:** taste · tradition · service in eight languages, as a faint field behind the hero and/or a three-line band above the footer.
+6. **Word ornament:** taste · tradition · service in eight languages, as a faint field behind the hero headline (client's choice, Dec 2026; no footer band).
 
 ## 6. Page plan (site map)
 

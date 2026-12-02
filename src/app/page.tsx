@@ -12,7 +12,6 @@ export default function Home() {
     <main id="main">
       <Section tone="ink" className="flex min-h-dvh items-center overflow-hidden">
         <WordOrnament
-          layout="field"
           repeat={6}
           className="absolute -inset-x-10 inset-y-0 -z-10 flex items-center overflow-hidden text-base opacity-[0.06] md:text-lg"
         />

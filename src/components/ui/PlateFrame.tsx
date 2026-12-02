@@ -11,8 +11,11 @@ import { DietMark } from "./DietMark";
  *   Plate       → the round thali on its own
  *   DoilyThali  → the thali on a scalloped lace doily (the signature frame)
  *   LeafThali   → the thali on a banana leaf
- *   WaveCard    → a menu card whose photo ends in a soft wave
- *   CapsuleCard → a tall card with the thali breaking out of the top
+ *   DishThali   → picks the frame for one dish: leaf if veg, doily otherwise
+ *   CapsuleCard → a tall card for menu listings (banana leaf under veg dishes)
+ *
+ * Where each goes (client, Dec 2026): one dish in detail → DishThali;
+ * the menu as a list of dishes → CapsuleCard.
  */
 
 const brass =
@@ -35,12 +38,37 @@ export function Plate({
   return (
     <div
       className={cn("relative aspect-square rounded-full p-[6%]", className)}
-      style={{ background: finish === "brass" ? brass : clay, boxShadow: "0 16px 32px -18px rgb(26 24 19 / 0.65)" }}
+      style={{
+        background: finish === "brass" ? brass : clay,
+        boxShadow: "0 16px 32px -18px rgb(26 24 19 / 0.65)",
+      }}
     >
       {beaded ? (
-        <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
-          <circle cx="50" cy="50" r="47" fill="none" stroke="#F6F0E4" strokeOpacity="0.5" strokeWidth="1.3" strokeLinecap="round" strokeDasharray="0.01 2.46" />
-          <circle cx="50" cy="50" r="44.6" fill="none" stroke="#1A1813" strokeOpacity="0.35" strokeWidth="0.35" />
+        <svg
+          aria-hidden="true"
+          viewBox="0 0 100 100"
+          className="pointer-events-none absolute inset-0 h-full w-full"
+        >
+          <circle
+            cx="50"
+            cy="50"
+            r="47"
+            fill="none"
+            stroke="#F6F0E4"
+            strokeOpacity="0.5"
+            strokeWidth="1.3"
+            strokeLinecap="round"
+            strokeDasharray="0.01 2.46"
+          />
+          <circle
+            cx="50"
+            cy="50"
+            r="44.6"
+            fill="none"
+            stroke="#1A1813"
+            strokeOpacity="0.35"
+            strokeWidth="0.35"
+          />
         </svg>
       ) : null}
       <div className="relative h-full w-full overflow-hidden rounded-full bg-(--surface)">
@@ -63,9 +91,11 @@ const doily = (() => {
   const step = (2 * Math.PI) / SCALLOPS;
   const chord = 2 * r0 * Math.sin(step / 2);
   const rr = (chord / 2) * 1.02;
-  const pt = (a: number, r: number) => `${(c + r * Math.cos(a)).toFixed(2)} ${(c + r * Math.sin(a)).toFixed(2)}`;
+  const pt = (a: number, r: number) =>
+    `${(c + r * Math.cos(a)).toFixed(2)} ${(c + r * Math.sin(a)).toFixed(2)}`;
   let edge = `M${pt(0, r0)}`;
-  for (let i = 1; i <= SCALLOPS; i++) edge += `A${rr.toFixed(2)} ${rr.toFixed(2)} 0 0 1 ${pt(i * step, r0)}`;
+  for (let i = 1; i <= SCALLOPS; i++)
+    edge += `A${rr.toFixed(2)} ${rr.toFixed(2)} 0 0 1 ${pt(i * step, r0)}`;
   edge += "Z";
   const loops = Array.from({ length: SCALLOPS }, (_, i) => {
     const a = (i + 0.5) * step;
@@ -90,14 +120,36 @@ export function DoilyThali({
 }) {
   return (
     <div className={cn("relative aspect-square", className)}>
-      <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute inset-0 h-full w-full overflow-visible">
-        <path d={doily.edge} fill="#F6F0E4" stroke="var(--accent)" strokeOpacity="0.55" strokeWidth="0.6" />
-        <g fill="none" stroke="var(--accent)" strokeOpacity="0.55" strokeWidth="0.7">
+      <svg
+        aria-hidden="true"
+        viewBox="0 0 200 200"
+        className="absolute inset-0 h-full w-full overflow-visible"
+      >
+        <path
+          d={doily.edge}
+          fill="#F6F0E4"
+          stroke="var(--accent)"
+          strokeOpacity="0.55"
+          strokeWidth="0.6"
+        />
+        <g
+          fill="none"
+          stroke="var(--accent)"
+          strokeOpacity="0.55"
+          strokeWidth="0.7"
+        >
           {doily.loops.map((l, i) => (
             <circle key={i} cx={l.cx.toFixed(2)} cy={l.cy.toFixed(2)} r="5.2" />
           ))}
           <path d={doily.petals} />
-          <circle cx="100" cy="100" r="79.5" strokeDasharray="0.01 2.6" strokeLinecap="round" strokeWidth="1.1" />
+          <circle
+            cx="100"
+            cy="100"
+            r="79.5"
+            strokeDasharray="0.01 2.6"
+            strokeLinecap="round"
+            strokeWidth="1.1"
+          />
         </g>
       </svg>
       <div className="absolute inset-[16.5%]">
@@ -110,29 +162,68 @@ export function DoilyThali({
 /* ── Banana leaf ─────────────────────────────────────────────────────── */
 
 const leafGreen = "color-mix(in oklab, #3E7A3A 60%, #2F3B26)";
+const LEAF = "M6 60C30 16 150 8 196 56C150 108 30 104 6 60Z";
 
-/** The thali resting on a banana leaf: a nod to South Indian and Sri Lankan service. */
-export function LeafThali({ children, className }: { children: ReactNode; className?: string }) {
+/** A banana leaf drawn in a 200×120 box, laid at an angle. */
+function BananaLeaf({
+  angle = -12,
+  className,
+}: {
+  angle?: number;
+  className?: string;
+}) {
   const clipId = `leaf-${useId().replace(/:/g, "")}`;
   const veins = Array.from({ length: 15 }, (_, i) => {
     const x = 28 + i * 10;
     return `M${x} 60L${x - 13} 22M${x} 60L${x - 13} 98`;
   }).join("");
   return (
-    <div className={cn("relative aspect-[5/4]", className)}>
-      <svg aria-hidden="true" viewBox="0 0 200 120" className="absolute inset-0 h-full w-full">
-        <g transform="rotate(-12 100 60)">
-          <path d="M6 60C30 16 150 8 196 56C150 108 30 104 6 60Z" fill={leafGreen} />
-          <path d="M6 60C30 16 150 8 196 56C150 108 30 104 6 60Z" fill="none" stroke="#C89B3C" strokeOpacity="0.5" strokeWidth="0.6" />
+    // Positioned by `className` (insets); the svg fills that box.
+    <div aria-hidden="true" className={cn("absolute", className)}>
+      <svg viewBox="0 0 200 120" className="h-full w-full overflow-visible">
+        <g transform={`rotate(${angle} 100 60)`}>
+          <path d={LEAF} fill={leafGreen} />
+          <path
+            d={LEAF}
+            fill="none"
+            stroke="#C89B3C"
+            strokeOpacity="0.5"
+            strokeWidth="0.6"
+          />
           <clipPath id={clipId}>
-            <path d="M6 60C30 16 150 8 196 56C150 108 30 104 6 60Z" />
+            <path d={LEAF} />
           </clipPath>
-          <g clipPath={`url(#${clipId})`} stroke="#F6F0E4" strokeOpacity="0.16" strokeWidth="0.6">
+          <g
+            clipPath={`url(#${clipId})`}
+            stroke="#F6F0E4"
+            strokeOpacity="0.16"
+            strokeWidth="0.6"
+          >
             <path d={veins} />
           </g>
-          <path d="M6 60L196 56" stroke="#F6F0E4" strokeOpacity="0.4" strokeWidth="1.4" />
+          <path
+            d="M6 60L196 56"
+            stroke="#F6F0E4"
+            strokeOpacity="0.4"
+            strokeWidth="1.4"
+          />
         </g>
       </svg>
+    </div>
+  );
+}
+
+/** The thali resting on a banana leaf. Used for vegetarian dishes. */
+export function LeafThali({
+  children,
+  className,
+}: {
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <div className={cn("relative aspect-[5/4]", className)}>
+      <BananaLeaf className="inset-0" />
       <div className="absolute top-[10%] left-1/2 w-[62%] -translate-x-1/2">
         <Plate>{children}</Plate>
       </div>
@@ -140,47 +231,32 @@ export function LeafThali({ children, className }: { children: ReactNode; classN
   );
 }
 
-/* ── Cards ───────────────────────────────────────────────────────────── */
-
-const waveMask = `url("data:image/svg+xml;utf8,${encodeURIComponent(
-  "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100' preserveAspectRatio='none'><path d='M0 0H100V86C84 97 66 78 50 87S16 97 0 86Z'/></svg>",
-)}")`;
-
-/** A dish card whose photo ends in a soft wave. */
-export function WaveCard({
-  children,
-  title,
+/**
+ * One dish shown on its own (a dish detail, a feature): vegetarian dishes sit
+ * on the banana leaf, everything else on the doily.
+ */
+export function DishThali({
   diet,
-  meta,
+  children,
   className,
 }: {
+  diet: Diet;
   children: ReactNode;
-  title: string;
-  diet?: Diet;
-  /** One short line under the name, e.g. the course or "+£3 per guest". */
-  meta?: string;
   className?: string;
 }) {
-  return (
-    <figure className={cn("overflow-hidden rounded-card border border-(--line) bg-(--surface)", className)}>
-      <div
-        className="relative aspect-[4/3.6]"
-        style={{ WebkitMask: `${waveMask} center / 100% 100% no-repeat`, mask: `${waveMask} center / 100% 100% no-repeat` }}
-      >
-        {children}
-      </div>
-      <figcaption className="px-5 pt-1 pb-5 text-center">
-        <span className="flex items-center justify-center gap-2.5">
-          {diet ? <DietMark diet={diet} size={20} /> : null}
-          <span className="font-display text-h3 leading-tight font-bold">{title}</span>
-        </span>
-        {meta ? <span className="mt-1.5 block text-small text-(--accent-text)">{meta}</span> : null}
-      </figcaption>
-    </figure>
+  return diet === "veg" ? (
+    <LeafThali className={className}>{children}</LeafThali>
+  ) : (
+    <DoilyThali className={className}>{children}</DoilyThali>
   );
 }
 
-/** A tall card with the thali breaking out of the top, as on a printed menu. */
+/* ── Capsule card ────────────────────────────────────────────────────── */
+
+/**
+ * A tall card with the thali at the top, as on a printed menu. The card for
+ * menu listings. Vegetarian dishes get a banana leaf under the thali.
+ */
 export function CapsuleCard({
   children,
   title,
@@ -193,7 +269,7 @@ export function CapsuleCard({
   title: string;
   diet?: Diet;
   meta?: string;
-  /** Sits on the plate's shoulder, e.g. <SpecialBadge/> or a diet seal. */
+  /** Sits on the plate's shoulder, e.g. <SpecialBadge/>. */
   badge?: ReactNode;
   className?: string;
 }) {
@@ -201,13 +277,24 @@ export function CapsuleCard({
     <figure className={cn("relative pt-[6%]", className)}>
       <div className="rounded-full border border-(--accent)/70 px-[9%] pt-[9%] pb-[22%] text-center">
         <div className="relative">
+          {diet === "veg" ? (
+            <BananaLeaf angle={-28} className="-inset-x-[15%] -inset-y-[4%] sm:-inset-x-[22%] sm:-inset-y-[6%]" />
+          ) : null}
           <Plate>{children}</Plate>
-          {badge ? <span className="absolute -top-1 -right-2">{badge}</span> : null}
+          {badge ? (
+            <span className="absolute -top-1 -right-2">{badge}</span>
+          ) : null}
         </div>
         <figcaption className="mt-7">
           {diet ? <DietMark diet={diet} size={22} className="mb-3" /> : null}
-          <span className="block font-display text-h3 leading-tight font-bold">{title}</span>
-          {meta ? <span className="mt-2 block text-small text-(--fg-muted)">{meta}</span> : null}
+          <span className="block font-display text-h3 leading-tight font-bold">
+            {title}
+          </span>
+          {meta ? (
+            <span className="mt-2 block text-small text-(--fg-muted)">
+              {meta}
+            </span>
+          ) : null}
         </figcaption>
       </div>
     </figure>

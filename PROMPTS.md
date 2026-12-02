@@ -113,10 +113,10 @@ Avoid the generic patterns listed in CLAUDE.md. Use webapp-testing to screenshot
 ```
 Continue the home page:
 
-4. LIVE STATIONS (cardamom background with jaali pattern): "Cooked in front of your guests." A horizontal scroll-snap row of thali-framed cards, one per live station in menu.ts, each with a one-line sensory caption. Arrow controls on desktop and swipe on mobile. Link to /live-stations.
+4. LIVE STATIONS (cardamom background with jaali pattern): "Cooked in front of your guests." A horizontal scroll-snap row of CapsuleCards (src/components/ui/PlateFrame.tsx), one per live station in menu.ts, each with a one-line sensory caption. Arrow controls on desktop and swipe on mobile. Link to /live-stations.
 5. SERVICE STYLES: 4 service styles from CONTENT.md. NOT four identical cards. Use an editorial layout: a large number + title + text, with one featured style getting an image.
 6. OCCASIONS: Weddings, Cultural nights, Private, Corporate, Community. An interactive list where hovering or tapping an occasion swaps the image beside it.
-7. MENU PREVIEW: a teaser of the Menu Builder (course tabs, 6 items, diet marks) with a CTA "Build your menu".
+7. MENU PREVIEW: a teaser of the Menu Builder (course tabs, 6 photographed items as CapsuleCards, diet seals) with a CTA "Build your menu".
 8. TRUST: 5/5 Food Hygiene Rating (styled like an official badge but not imitating the FSA logo), halal [only if site.halal is set], "From the family behind Kashas Royal and Imperial House" with the 3 venue cards.
 9. HOW IT WORKS: the 4 steps from CONTENT.md, connected by a thin gold line.
 10. SERVICE AREA: a simple, elegant SVG of London & Essex with Romford and Croydon marked, plus a soft gold service radius.
@@ -136,7 +136,7 @@ Requirements:
 - Intro: "Build your menu, course by course." plus a short note that every menu is finalised at a private tasting.
 - Sticky course navigation (tabs on desktop, a horizontal scroll chip bar on mobile) for every course in menu.ts.
 - Filter: All / Vegetarian / Non-vegetarian, using DietMark.
-- Each course: title, intro, rule badge (e.g. "Choose any 3"), the offer banner where present. Items are grouped as Standard · Exclusive selections (with "+£X per guest") · Price on request. "Kashas Special" items get a small chilli badge.
+- Each course: title, intro, rule badge (e.g. "Choose any 3"), the offer banner where present. Items are grouped as Standard · Exclusive selections (with "+£X per guest") · Price on request. "Kashas Special" items get a small chilli badge. Dishes with a photo in src/lib/images.ts are CapsuleCards at the head of their course (banana leaf under veg); the rest are compact menu lines with diet seals.
 - Clicking an item adds or removes it from "Your menu". Enforce rules: Starters allow max 3 standard picks (show a friendly message, not an error, when the limit is reached). Exclusive items are always allowed.
 - "Your menu" shortlist: a bottom drawer on mobile and a sticky side panel on desktop. Show items grouped by course, a count, and the indicative supplements ("+£7 per guest in exclusive selections"). Never show a fake total package price.
 - Actions: "Send to enquiry" (carries the shortlist to /enquire via URL state or localStorage), "Share on WhatsApp" (wa.me link with a nicely formatted text menu), "Print menu card" (print stylesheet that renders an elegant menu card with the Kashas wordmark), and "Clear".
@@ -156,7 +156,7 @@ Then use webapp-testing to test: add 3 starters, try a 4th, filter veg only, ope
 ```
 Build /live-stations, /occasions and /about using the same design system. Give each page its own signature moment (see docs/BRAND.md §5):
 
-/live-stations: a dark cardamom hero ("Cooked in front of your guests."). Each station gets a large editorial block that alternates sides, with a thali-framed image, a 2-line sensory description, "Great for: Mehndi nights / Walima / Corporate…", and an "Add to my menu" button that uses the same shortlist as /menu.
+/live-stations: a dark cardamom hero ("Cooked in front of your guests."). Each station gets a large editorial block that alternates sides, with the image in a DishThali (banana leaf if veg, doily otherwise), a 2-line sensory description, "Great for: Mehndi nights / Walima / Corporate…", and an "Add to my menu" button that uses the same shortlist as /menu.
 
 /occasions: anchor sections for Weddings, Cultural nights, Private celebrations, Corporate, Community. Each has an image, a short paragraph, "Popular on the menu" (pulled from menu.ts), and a CTA. Write wedding copy that names the events (Nikkah, Mehndi, Barat, Walima…) naturally.
 
