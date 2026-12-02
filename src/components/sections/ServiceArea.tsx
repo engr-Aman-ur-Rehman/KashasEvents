@@ -1,6 +1,5 @@
 import { site } from "@/data/site";
 import { Section } from "@/components/ui/Section";
-import { TbcText } from "@/components/ui/TbcText";
 
 /* ── A stylised map, projected from real coordinates ───────────────────────
    Equirectangular around 51.6°N: 1° latitude = 600 units, 1° longitude =
@@ -144,12 +143,141 @@ const kitchens = [
 /* Labels are larger on phones (the map is drawn small there); CSS font-size is in map units. */
 const label = "fill-ink font-sans font-semibold tracking-[0.3em] text-[24px] md:text-[13px]";
 
+/* ── Locator inset: England and Wales, with the home area boxed ──────────
+   Its own small projection (1° lat = 37 units, lon × cos 53°), drawn in the
+   empty top-left corner of the main map. Coastline simplified by hand. */
+const ix = (lon: number) => 10 + (lon + 5.8) * 0.6018 * 37;
+const iy = (lat: number) => 10 + (55.85 - lat) * 37;
+
+const englandWales: LL[] = [
+  [-2.03, 55.81],
+  [-1.75, 55.62],
+  [-1.6, 55.33],
+  [-1.45, 55.05],
+  [-1.36, 54.9],
+  [-1.17, 54.65],
+  [-0.75, 54.55],
+  [-0.4, 54.3],
+  [-0.08, 54.12],
+  [-0.2, 53.85],
+  [0.12, 53.6],
+  [0.1, 53.45],
+  [0.34, 53.15],
+  [0.2, 52.92],
+  [0.45, 52.97],
+  [1.0, 52.95],
+  [1.3, 52.93],
+  [1.73, 52.62],
+  [1.75, 52.47],
+  [1.6, 52.12],
+  [1.3, 51.95],
+  [1.25, 51.83],
+  [0.95, 51.75],
+  [0.95, 51.58],
+  [0.7, 51.53],
+  [0.5, 51.47],
+  [0.75, 51.44],
+  [1.4, 51.38],
+  [1.4, 51.17],
+  [0.97, 50.91],
+  [0.6, 50.86],
+  [0.25, 50.74],
+  [-0.15, 50.82],
+  [-0.79, 50.72],
+  [-1.1, 50.79],
+  [-1.55, 50.73],
+  [-1.95, 50.68],
+  [-2.45, 50.57],
+  [-2.95, 50.71],
+  [-3.45, 50.6],
+  [-3.65, 50.23],
+  [-4.15, 50.33],
+  [-4.75, 50.32],
+  [-5.2, 49.96],
+  [-5.71, 50.06],
+  [-5.5, 50.21],
+  [-5.05, 50.43],
+  [-4.85, 50.56],
+  [-4.53, 51.0],
+  [-4.2, 51.2],
+  [-3.5, 51.21],
+  [-3.0, 51.32],
+  [-2.75, 51.5],
+  [-2.66, 51.62],
+  [-3.17, 51.45],
+  [-3.6, 51.45],
+  [-3.95, 51.6],
+  [-4.3, 51.55],
+  [-4.7, 51.65],
+  [-5.05, 51.62],
+  [-5.3, 51.75],
+  [-5.3, 51.88],
+  [-5.0, 52.0],
+  [-4.68, 52.12],
+  [-4.1, 52.4],
+  [-4.05, 52.56],
+  [-4.1, 52.75],
+  [-4.5, 52.82],
+  [-4.75, 52.79],
+  [-4.4, 52.95],
+  [-4.3, 53.12],
+  [-4.62, 53.3],
+  [-4.35, 53.42],
+  [-4.05, 53.3],
+  [-3.8, 53.32],
+  [-3.4, 53.35],
+  [-3.1, 53.3],
+  [-3.05, 53.42],
+  [-3.0, 53.65],
+  [-3.05, 53.9],
+  [-2.85, 54.08],
+  [-3.2, 54.08],
+  [-3.4, 54.25],
+  [-3.65, 54.5],
+  [-3.5, 54.75],
+  [-3.35, 54.92],
+  [-3.05, 54.98],
+  [-2.7, 55.05],
+  [-2.4, 55.3],
+  [-2.15, 55.5],
+];
+
+function Locator() {
+  const d =
+    englandWales.map(([lon, lat], i) => `${i ? "L" : "M"}${ix(lon).toFixed(1)} ${iy(lat).toFixed(1)}`).join("") + "Z";
+  // The area drawn in detail beside it
+  const [x0, x1, y0, y1] = [ix(-0.62), ix(1.42), iy(52.12), iy(51.22)];
+  return (
+    <g>
+      <path d={d} fill="#ECE3D0" stroke="#C89B3C" strokeWidth="1" strokeLinejoin="round" />
+      <rect
+        x={x0}
+        y={y0}
+        width={x1 - x0}
+        height={y1 - y0}
+        fill="#E3B45C"
+        fillOpacity="0.35"
+        stroke="#7F6120"
+        strokeWidth="1"
+      />
+      <text
+        x={ix(-2.4)}
+        y={iy(49.9) + 22}
+        textAnchor="middle"
+        className="fill-ink-soft font-display text-[24px] italic md:text-[14px]"
+      >
+        England &amp; Wales
+      </text>
+    </g>
+  );
+}
+
 function AreaMap() {
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
       role="img"
-      aria-label="Map of London and Essex, with our kitchens marked in Romford and Croydon"
+      aria-label="Map of London and Essex with our kitchens in Romford and Croydon, and a small map of England and Wales, where we cater"
       className="h-auto w-full overflow-visible"
     >
       <defs>
@@ -165,7 +293,9 @@ function AreaMap() {
         <path d={poly(london)} fill="#E4D8BE" stroke="#C89B3C" strokeWidth="1.2" />
       </g>
 
-      {/* Soft reach round each kitchen. TODO(client): exact service radius */}
+      <Locator />
+
+      {/* Soft glow round each kitchen: where the food sets out from */}
       {kitchens.map((k) => (
         <circle key={k.id} cx={x(k.lon)} cy={y(k.lat)} r="140" fill="url(#reach)" />
       ))}
@@ -207,21 +337,18 @@ function AreaMap() {
   );
 }
 
-/** Where we cater: London and Essex, served from two kitchens. */
+/** Where we cater: anywhere in England and Wales, from two kitchens on the London–Essex edge. */
 export function ServiceArea() {
   return (
     <Section tone="parchment" aria-labelledby="area-title" className="pb-[calc(var(--spacing-section)+1rem)]">
       <div className="container-site grid items-center gap-y-10 lg:grid-cols-[minmax(0,0.75fr)_minmax(0,1.25fr)] lg:gap-x-16">
         <div>
           <h2 id="area-title" className="text-h2">
-            Across London and <em className="text-(--accent-text)">Essex</em>.
+            Anywhere in England and <em className="text-(--accent-text)">Wales</em>.
           </h2>
           <p className="mt-5 max-w-md text-(--fg-muted)">
-            Two kitchens, in Romford and Croydon, so our team can reach marquees, homes, halls and offices across{" "}
-            {site.areaServed.join(" and ")}.
-          </p>
-          <p className="mt-4 text-small text-(--fg-muted)">
-            Travel area and charges <TbcText note="Exact service radius and travel charges" />
+            Our kitchens are in Romford and Croydon, where London meets Essex. From there our team travels with the food
+            to marquees, homes, halls and offices across {site.areaServed.join(" and ")}.
           </p>
           <ul className="mt-8 space-y-4 border-t border-(--line) pt-6">
             {site.offices.map((o) => (

@@ -232,3 +232,127 @@ export const videos = {
     cast: false,
   },
 } as const;
+
+/**
+ * Openly licensed stand-ins for live stations we have no photo of yet
+ * (client OK, Dec 2026). Not our food: every use must say "Illustrative
+ * photo" and credit the photographer with the licence (CC BY / BY-SA
+ * require it). Replace with the client's own photos as they arrive.
+ * TODO(client): live station photos.
+ */
+export interface Credit {
+  creator: string;
+  licence: string;
+  licenceUrl: string;
+  source: string;
+}
+
+export const stockPhotos = {
+  lambChamp: {
+    src: "/images/stock/lamb-champ.jpg",
+    width: 1000,
+    height: 663,
+    alt: "Grilled lamb chops on a white plate with salad and chutney",
+    use: "support",
+    position: "60% 50%",
+    credit: {
+      creator: "snowpea&bokchoi",
+      licence: "CC BY 2.0",
+      licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+      source: "https://www.flickr.com/photos/28531775@N06/4476265011",
+    },
+  },
+  chickenChamp: {
+    src: "/images/stock/chicken-champ.jpg",
+    width: 750,
+    height: 1000,
+    alt: "Charred pieces of grilled chicken with sliced onion and lemon",
+    use: "support",
+    credit: {
+      creator: "mynameisharsha",
+      licence: "CC BY-SA 2.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/2.0/",
+      source: "https://www.flickr.com/photos/27526538@N07/4901174391",
+    },
+  },
+  tawaChicken: {
+    src: "/images/stock/tawa-chicken.jpg",
+    width: 1000,
+    height: 662,
+    alt: "Tawa chicken with green chillies, served in a white dish",
+    use: "support",
+    credit: {
+      creator: "Ahsan Saeed",
+      licence: "CC BY 2.0",
+      licenceUrl: "https://creativecommons.org/licenses/by/2.0/",
+      source: "https://www.flickr.com/photos/27310159@N03/16631203701",
+    },
+  },
+  tawaKeema: {
+    src: "/images/stock/tawa-keema.jpg",
+    width: 1000,
+    height: 750,
+    alt: "Spiced mince cooking in a wide steel pan",
+    use: "support",
+    credit: {
+      creator: "Utkarshsingh.1992",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/w/index.php?curid=40563112",
+    },
+  },
+  takaTak: {
+    src: "/images/stock/taka-tak.jpg",
+    width: 1000,
+    height: 750,
+    alt: "Spiced mince with liver, finished with fresh coriander",
+    use: "support",
+    credit: {
+      creator: "Karan Alimchandani",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/w/index.php?curid=40828002",
+    },
+  },
+  halwaPuriChane: {
+    src: "/images/stock/halwa-puri-chane.jpg",
+    width: 1000,
+    height: 965,
+    alt: "Semolina halwa, spiced chickpeas and a golden puri on a white platter",
+    use: "support",
+    position: "50% 45%",
+    credit: {
+      creator: "Photobless rupinder",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/w/index.php?curid=40929083",
+    },
+  },
+  golGappe: {
+    src: "/images/stock/gol-gappe.jpg",
+    width: 1000,
+    height: 1000,
+    alt: "A bowl of crisp gol gappe shells with spiced water, potato and onion",
+    use: "support",
+    credit: {
+      creator: "Abhishekashra1992",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/w/index.php?curid=40727859",
+    },
+  },
+  paniPuri: {
+    src: "/images/stock/pani-puri.jpg",
+    width: 768,
+    height: 960,
+    alt: "Filled pani puri with bowls of flavoured waters, chickpeas and onion",
+    use: "support",
+    position: "50% 72%",
+    credit: {
+      creator: "ThisTruthIsOutThere",
+      licence: "CC BY-SA 4.0",
+      licenceUrl: "https://creativecommons.org/licenses/by-sa/4.0/",
+      source: "https://commons.wikimedia.org/w/index.php?curid=72325879",
+    },
+  },
+} satisfies Record<string, Photo & { credit: Credit }>;

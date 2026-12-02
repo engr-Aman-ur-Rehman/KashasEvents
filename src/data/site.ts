@@ -32,7 +32,9 @@ export const site = {
   description:
     "Outdoor and event catering from the family behind Kashas Royal and Imperial House. South Asian menus, live stations and full waiter service across London and Essex.",
   url: "https://kashasevents.com",
-  areaServed: ["London", "Essex"],
+  /** Where we cater (client, Dec 2026). Kitchens and core market: London and Essex. */
+  areaServed: ["England", "Wales"],
+  homeArea: ["London", "Essex"],
   contact: {
     phone: "[TBC]", // TODO(client)
     whatsapp: "[TBC]", // TODO(client) — international format, e.g. 447XXXXXXXXX

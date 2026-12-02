@@ -50,14 +50,16 @@ Claude Code adds to this list whenever it uses a placeholder. Get these answered
   - Dessert: "Warm gulab jamun, and kheer scattered with pistachio."
   - Chai: "Kashmiri pink chai to close the night."
   (Canapés and Mains reuse the menu's own course lines.)
-- [ ] Timeline heading "How the evening unfolds." and intro eyebrow "From the family behind Kashas Royal and Imperial House"
+- [ ] Timeline heading "How the evening unfolds." and intro eyebrow (now "Outdoor and event catering, London and Essex")
 - [ ] Chai photo for the last timeline stop (shown as a placeholder plate for now)
 
 ## Home page, second half (Step 5, Dec 2026)
-- [ ] Live station one-line captions (in `src/components/sections/LiveStations.tsx`), e.g. "Named for the rhythm of the blades on the tawa." Please check each describes how you actually serve it
-- [ ] Photos of each live station: lamb/chicken champ, tawa chicken, tawa keema, taka tak, halwa puri chane, gol gappe, pani puri (placeholders for now; Live BBQ uses the tandoor photo, Jalebi plays the clip)
-- [ ] Is the tandoor photo fair to show as "Live BBQ"?
-- [ ] Headings written for the site: "Four ways to serve.", "Whatever you're celebrating.", "Five out of five for food hygiene.", "Across London and Essex."
+- [x] Live station captions: client asked us to write them (Dec 2026)
+- [ ] Your own photos of each live station: lamb/chicken champ, tawa chicken, tawa keema, taka tak, halwa puri chane, gol gappe, pani puri. **Openly licensed stand-ins are in use for now** (client OK, Dec 2026), each marked "Illustrative photo" with its credit: see `stockPhotos` in `src/lib/images.ts` and `public/images/stock/`. Taka tak uses a keema kaleji photo, as no licensed taka tak photo exists
+- [x] Tandoor photo as "Live BBQ": yes
+- [x] Section headings: client asked us to write them (Dec 2026). Service area now "Anywhere in England and Wales."
 - [ ] Occasions photos are food shots for now; real photos from each kind of event would be better
-- [ ] Kashas Royal reviews shown in the family of venues: "4.4★ on Google from 130+ reviews, 4.8★ on Tagvenue". Still current?
-- [ ] Map: the gold glow around each kitchen is decorative. Confirm the travel area and any charges
+- [x] Kashas Royal reviews (4.4★ Google, 130+ reviews; 4.8★ Tagvenue): current, Dec 2026
+- [x] Travel area: anywhere in England and Wales (Dec 2026)
+- [ ] Travel charges outside London and Essex, if any (not shown on the site)
+- [ ] Hero line and page titles still say "London and Essex" (your core market, and good for local search). Keep, or change to England and Wales?

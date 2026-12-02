@@ -18,7 +18,7 @@ Kashas Events is the **outdoor and event catering arm** of a family-run hospital
 
 ### What Kashas Events offers
 
-- **Outdoor & external-venue catering** across London and Essex
+- **Outdoor & external-venue catering** anywhere in England and Wales, from kitchens in Romford and Croydon (core market: London and Essex)
 - **South Asian and multicultural cuisine**: Pakistani, North Indian and Punjabi classics, Mughlai dishes, chaat, grills, plus some continental crowd-pleasers (sliders, fish & chips, cheesecakes)
 - **Service styles:**
   1. **Welcome drinks & canapé reception**: mocktails, juices, passed canapés
@@ -141,7 +141,7 @@ It must feel like a **sister** of Kashas Royal (the client's favourite): ivory b
 2. **"Cooked in front of your guests"**: a dark cardamom section with the live stations shown as a horizontal scroll of thali-framed cards, each with a one-line sensory caption. The jalebi clip (`public/video/jalebi-live-station.mp4`) can play muted inside one.
 3. **Course timeline** on the home page: a vertical gold line running from *Welcome drinks → Canapés → Starters → Mains → Dessert → Chai*, like the evening unfolding, with a photo at each stop.
 4. **Family of venues strip:** three venue cards with their crests/names, linking out to sister sites, to show heritage and scale.
-5. **Service-area map:** a simple stylised SVG of London & Essex with the two kitchens marked (Romford and Croydon) and a soft gold radius. No heavy map library.
+5. **Service-area map:** a simple stylised SVG of London & Essex with the two kitchens marked (Romford and Croydon) and a soft gold glow, plus a small England & Wales locator (they cater anywhere in England and Wales). No heavy map library.
 6. **Word ornament:** taste · tradition · service in eight languages, as a faint field behind the hero headline (client's choice, Dec 2026; no footer band).
 
 ## 6. Page plan (site map)

@@ -191,6 +191,7 @@ export function CapsuleCard({
   diet,
   meta,
   badge,
+  note,
   className,
 }: {
   children: ReactNode;
@@ -199,6 +200,8 @@ export function CapsuleCard({
   meta?: string;
   /** Sits on the plate's shoulder, e.g. <SpecialBadge/>. */
   badge?: ReactNode;
+  /** Small print under the caption, e.g. a photo credit. */
+  note?: ReactNode;
   className?: string;
 }) {
   return (
@@ -215,6 +218,7 @@ export function CapsuleCard({
           {diet ? <DietMark diet={diet} size={22} className="mb-3" /> : null}
           <span className="block font-display text-h3 leading-tight font-bold">{title}</span>
           {meta ? <span className="mt-2 block text-small text-(--fg-muted)">{meta}</span> : null}
+          {note ? <span className="mt-3 block text-[0.6875rem] leading-snug text-(--fg-muted)">{note}</span> : null}
         </figcaption>
       </div>
     </figure>

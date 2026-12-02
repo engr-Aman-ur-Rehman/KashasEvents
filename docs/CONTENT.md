@@ -8,7 +8,7 @@ Use the facts in section 1 freely. Anything marked `[TBC]` must show as a visibl
 - **Offices / kitchens:**
   - Romford: 12 Bridge Close, Romford RM7 0AU
   - Croydon: 31 Imperial Way, Croydon CR0 4RL
-- **Service area:** London and Essex (external venues, marquees, homes, halls, offices)
+- **Service area:** anywhere in England and Wales (client, Dec 2026). Kitchens in Romford and Croydon; core market London and Essex (external venues, marquees, homes, halls, offices)
 - **Cuisine:** South Asian and multicultural
 - **Menus:** fully bespoke, built through a private tasting and consultation
 - **Team:** in-house chefs cook and in-house staff serve
@@ -111,7 +111,7 @@ For years our family has fed weddings, mehndis and celebrations of hundreds of g
 - **Wake receptions:** quiet, respectful service for families at a difficult time `[TBC: confirm they offer this]`
 
 ### FAQs (answers marked [TBC] need confirming)
-- **Do you cater at any venue?** Yes. We cater at marquees, homes, halls, hotels and offices across London and Essex. `[TBC: venue kitchen requirements]`
+- **Do you cater at any venue?** Yes. We cater at marquees, homes, halls, hotels and offices anywhere in England and Wales. `[TBC: venue kitchen requirements]`
 - **Is your food halal?** `[TBC]`
 - **Can we have a tasting?** Yes. Every bespoke menu is built through a private tasting and consultation. `[TBC: is the tasting free or chargeable?]`
 - **Do you cater for vegetarians and dietary needs?** Yes. Every course has vegetarian options, and we plan around allergies and dietary requirements.
