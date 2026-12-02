@@ -5,13 +5,7 @@ import { cn } from "@/lib/cn";
 
 function Lozenge() {
   return (
-    <svg
-      width="6"
-      height="6"
-      viewBox="0 0 8 8"
-      aria-hidden="true"
-      className="shrink-0 opacity-60"
-    >
+    <svg width="6" height="6" viewBox="0 0 8 8" aria-hidden="true" className="shrink-0 opacity-60">
       <path d="M4 0L8 4L4 8L0 4Z" fill="currentColor" />
     </svg>
   );
@@ -23,11 +17,7 @@ function Word({ value, langId }: { value: Value; langId: string }) {
     <span
       lang={l.lang}
       dir={l.dir}
-      className={cn(
-        scriptFont[l.script],
-        "whitespace-nowrap",
-        l.script === "nastaliq" && "text-[0.92em]",
-      )}
+      className={cn(scriptFont[l.script], "whitespace-nowrap", l.script === "nastaliq" && "text-[0.92em]")}
     >
       {words[value][langId][0]}
     </span>

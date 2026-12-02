@@ -44,11 +44,7 @@ export function Plate({
       }}
     >
       {beaded ? (
-        <svg
-          aria-hidden="true"
-          viewBox="0 0 100 100"
-          className="pointer-events-none absolute inset-0 h-full w-full"
-        >
+        <svg aria-hidden="true" viewBox="0 0 100 100" className="pointer-events-none absolute inset-0 h-full w-full">
           <circle
             cx="50"
             cy="50"
@@ -60,15 +56,7 @@ export function Plate({
             strokeLinecap="round"
             strokeDasharray="0.01 2.46"
           />
-          <circle
-            cx="50"
-            cy="50"
-            r="44.6"
-            fill="none"
-            stroke="#1A1813"
-            strokeOpacity="0.35"
-            strokeWidth="0.35"
-          />
+          <circle cx="50" cy="50" r="44.6" fill="none" stroke="#1A1813" strokeOpacity="0.35" strokeWidth="0.35" />
         </svg>
       ) : null}
       <div className="relative h-full w-full overflow-hidden rounded-full bg-(--surface)">
@@ -91,11 +79,9 @@ const doily = (() => {
   const step = (2 * Math.PI) / SCALLOPS;
   const chord = 2 * r0 * Math.sin(step / 2);
   const rr = (chord / 2) * 1.02;
-  const pt = (a: number, r: number) =>
-    `${(c + r * Math.cos(a)).toFixed(2)} ${(c + r * Math.sin(a)).toFixed(2)}`;
+  const pt = (a: number, r: number) => `${(c + r * Math.cos(a)).toFixed(2)} ${(c + r * Math.sin(a)).toFixed(2)}`;
   let edge = `M${pt(0, r0)}`;
-  for (let i = 1; i <= SCALLOPS; i++)
-    edge += `A${rr.toFixed(2)} ${rr.toFixed(2)} 0 0 1 ${pt(i * step, r0)}`;
+  for (let i = 1; i <= SCALLOPS; i++) edge += `A${rr.toFixed(2)} ${rr.toFixed(2)} 0 0 1 ${pt(i * step, r0)}`;
   edge += "Z";
   const loops = Array.from({ length: SCALLOPS }, (_, i) => {
     const a = (i + 0.5) * step;
@@ -120,36 +106,14 @@ export function DoilyThali({
 }) {
   return (
     <div className={cn("relative aspect-square", className)}>
-      <svg
-        aria-hidden="true"
-        viewBox="0 0 200 200"
-        className="absolute inset-0 h-full w-full overflow-visible"
-      >
-        <path
-          d={doily.edge}
-          fill="#F6F0E4"
-          stroke="var(--accent)"
-          strokeOpacity="0.55"
-          strokeWidth="0.6"
-        />
-        <g
-          fill="none"
-          stroke="var(--accent)"
-          strokeOpacity="0.55"
-          strokeWidth="0.7"
-        >
+      <svg aria-hidden="true" viewBox="0 0 200 200" className="absolute inset-0 h-full w-full overflow-visible">
+        <path d={doily.edge} fill="#F6F0E4" stroke="var(--accent)" strokeOpacity="0.55" strokeWidth="0.6" />
+        <g fill="none" stroke="var(--accent)" strokeOpacity="0.55" strokeWidth="0.7">
           {doily.loops.map((l, i) => (
             <circle key={i} cx={l.cx.toFixed(2)} cy={l.cy.toFixed(2)} r="5.2" />
           ))}
           <path d={doily.petals} />
-          <circle
-            cx="100"
-            cy="100"
-            r="79.5"
-            strokeDasharray="0.01 2.6"
-            strokeLinecap="round"
-            strokeWidth="1.1"
-          />
+          <circle cx="100" cy="100" r="79.5" strokeDasharray="0.01 2.6" strokeLinecap="round" strokeWidth="1.1" />
         </g>
       </svg>
       <div className="absolute inset-[16.5%]">
@@ -165,13 +129,7 @@ const leafGreen = "color-mix(in oklab, #3E7A3A 60%, #2F3B26)";
 const LEAF = "M6 60C30 16 150 8 196 56C150 108 30 104 6 60Z";
 
 /** A banana leaf drawn in a 200×120 box, laid at an angle. */
-function BananaLeaf({
-  angle = -12,
-  className,
-}: {
-  angle?: number;
-  className?: string;
-}) {
+function BananaLeaf({ angle = -12, className }: { angle?: number; className?: string }) {
   const clipId = `leaf-${useId().replace(/:/g, "")}`;
   const veins = Array.from({ length: 15 }, (_, i) => {
     const x = 28 + i * 10;
@@ -183,30 +141,14 @@ function BananaLeaf({
       <svg viewBox="0 0 200 120" className="h-full w-full overflow-visible">
         <g transform={`rotate(${angle} 100 60)`}>
           <path d={LEAF} fill={leafGreen} />
-          <path
-            d={LEAF}
-            fill="none"
-            stroke="#C89B3C"
-            strokeOpacity="0.5"
-            strokeWidth="0.6"
-          />
+          <path d={LEAF} fill="none" stroke="#C89B3C" strokeOpacity="0.5" strokeWidth="0.6" />
           <clipPath id={clipId}>
             <path d={LEAF} />
           </clipPath>
-          <g
-            clipPath={`url(#${clipId})`}
-            stroke="#F6F0E4"
-            strokeOpacity="0.16"
-            strokeWidth="0.6"
-          >
+          <g clipPath={`url(#${clipId})`} stroke="#F6F0E4" strokeOpacity="0.16" strokeWidth="0.6">
             <path d={veins} />
           </g>
-          <path
-            d="M6 60L196 56"
-            stroke="#F6F0E4"
-            strokeOpacity="0.4"
-            strokeWidth="1.4"
-          />
+          <path d="M6 60L196 56" stroke="#F6F0E4" strokeOpacity="0.4" strokeWidth="1.4" />
         </g>
       </svg>
     </div>
@@ -214,13 +156,7 @@ function BananaLeaf({
 }
 
 /** The thali resting on a banana leaf. Used for vegetarian dishes. */
-export function LeafThali({
-  children,
-  className,
-}: {
-  children: ReactNode;
-  className?: string;
-}) {
+export function LeafThali({ children, className }: { children: ReactNode; className?: string }) {
   return (
     <div className={cn("relative aspect-[5/4]", className)}>
       <BananaLeaf className="inset-0" />
@@ -235,15 +171,7 @@ export function LeafThali({
  * One dish shown on its own (a dish detail, a feature): vegetarian dishes sit
  * on the banana leaf, everything else on the doily.
  */
-export function DishThali({
-  diet,
-  children,
-  className,
-}: {
-  diet: Diet;
-  children: ReactNode;
-  className?: string;
-}) {
+export function DishThali({ diet, children, className }: { diet: Diet; children: ReactNode; className?: string }) {
   return diet === "veg" ? (
     <LeafThali className={className}>{children}</LeafThali>
   ) : (
@@ -281,20 +209,12 @@ export function CapsuleCard({
             <BananaLeaf angle={-28} className="-inset-x-[15%] -inset-y-[4%] sm:-inset-x-[22%] sm:-inset-y-[6%]" />
           ) : null}
           <Plate>{children}</Plate>
-          {badge ? (
-            <span className="absolute -top-1 -right-2">{badge}</span>
-          ) : null}
+          {badge ? <span className="absolute -top-1 -right-2">{badge}</span> : null}
         </div>
         <figcaption className="mt-7">
           {diet ? <DietMark diet={diet} size={22} className="mb-3" /> : null}
-          <span className="block font-display text-h3 leading-tight font-bold">
-            {title}
-          </span>
-          {meta ? (
-            <span className="mt-2 block text-small text-(--fg-muted)">
-              {meta}
-            </span>
-          ) : null}
+          <span className="block font-display text-h3 leading-tight font-bold">{title}</span>
+          {meta ? <span className="mt-2 block text-small text-(--fg-muted)">{meta}</span> : null}
         </figcaption>
       </div>
     </figure>

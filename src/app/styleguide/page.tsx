@@ -124,13 +124,10 @@ const sampleItems: MenuItem[] = [
   desserts.items.find((i) => i.name === "Ras Malai")!,
 ];
 
-const lambLeg = starters.items.find(
-  (i) => i.name === "Kashas Special Lamb Leg",
-)!;
+const lambLeg = starters.items.find((i) => i.name === "Kashas Special Lamb Leg")!;
 const papri = starters.items.find((i) => i.name === "Papri Chaat")!;
 const chapli = starters.items.find((i) => i.name === "Chapli Kebab")!;
-const meta = (item: MenuItem) =>
-  formatPrice(item) || "Included in the standard menu";
+const meta = (item: MenuItem) => formatPrice(item) || "Included in the standard menu";
 
 function Fill({ photo, sizes }: { photo: Photo; sizes: string }) {
   return (
@@ -145,18 +142,10 @@ function Fill({ photo, sizes }: { photo: Photo; sizes: string }) {
   );
 }
 
-function Block({
-  title,
-  children,
-}: {
-  title: string;
-  children: React.ReactNode;
-}) {
+function Block({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <div className="grid gap-8 border-t border-(--line) pt-10 md:grid-cols-[12rem_1fr] md:gap-12">
-      <h2 className="font-sans text-small font-semibold tracking-wide text-(--fg-muted)">
-        {title}
-      </h2>
+      <h2 className="font-sans text-small font-semibold tracking-wide text-(--fg-muted)">{title}</h2>
       <div className="min-w-0">{children}</div>
     </div>
   );
@@ -164,17 +153,16 @@ function Block({
 
 export default function StyleguidePage() {
   return (
-    <main id="main">
+    <main id="main" tabIndex={-1} data-hero="dark">
       {/* Masthead */}
-      <Section tone="ink" className="overflow-hidden">
+      <Section tone="ink" className="overflow-hidden pt-[calc(var(--header-h)+var(--spacing-section)*0.75)]">
         <div className="container-site relative">
           <Wordmark size="lg" />
           <h1 className="mt-14 text-h1">
             Saffron Hour, <em className="text-saffron">in parts</em>
           </h1>
           <p className="mt-6 max-w-(--container-prose) text-lede text-(--fg-muted)">
-            Every token and component on the grounds it will sit on. Internal
-            reference, not indexed.
+            Every token and component on the grounds it will sit on. Internal reference, not indexed.
           </p>
         </div>
       </Section>
@@ -189,18 +177,10 @@ export default function StyleguidePage() {
                   <div
                     className={`${swatchBg[s.token]} flex aspect-[4/5] items-end rounded-card p-3 ring-1 ring-ink/10 ring-inset`}
                   >
-                    <span
-                      className={`text-small font-medium ${s.dark ? "text-parchment" : "text-ink"}`}
-                    >
-                      {s.hex}
-                    </span>
+                    <span className={`text-small font-medium ${s.dark ? "text-parchment" : "text-ink"}`}>{s.hex}</span>
                   </div>
-                  <p className="mt-3 font-display text-h3 leading-none">
-                    {s.name}
-                  </p>
-                  <p className="mt-1.5 text-small text-(--fg-muted)">
-                    {s.role}
-                  </p>
+                  <p className="mt-3 font-display text-h3 leading-none">{s.name}</p>
+                  <p className="mt-1.5 text-small text-(--fg-muted)">{s.role}</p>
                 </li>
               ))}
             </ul>
@@ -229,29 +209,23 @@ export default function StyleguidePage() {
               </div>
               <div>
                 <Eyebrow>H3 · 22–28px · weight 600</Eyebrow>
-                <p className="mt-3 font-display text-h3">
-                  Welcome drinks & canapés
-                </p>
+                <p className="mt-3 font-display text-h3">Welcome drinks & canapés</p>
               </div>
               <div className="max-w-(--container-prose)">
                 <Eyebrow>Lede · Hanken Grotesk</Eyebrow>
                 <p className="mt-3 text-lede">
-                  For years our family has fed weddings, mehndis and
-                  celebrations of hundreds of guests in our own halls in Romford
-                  and Croydon.
+                  For years our family has fed weddings, mehndis and celebrations of hundreds of guests in our own halls
+                  in Romford and Croydon.
                 </p>
               </div>
               <div className="max-w-(--container-prose)">
                 <Eyebrow>Body · 17–18px / 1.65</Eyebrow>
                 <p className="mt-3">
-                  Kashas Events brings that same kitchen and the same team to
-                  wherever you&rsquo;re celebrating, with the same care for
-                  every plate. Lamb chops grilled on site, served hot to every
-                  table.
+                  Kashas Events brings that same kitchen and the same team to wherever you&rsquo;re celebrating, with
+                  the same care for every plate. Lamb chops grilled on site, served hot to every table.
                 </p>
                 <p className="mt-3 text-small text-(--fg-muted)">
-                  Small · 14px. Menus are finalised at a private tasting and
-                  consultation.
+                  Small · 14px. Menus are finalised at a private tasting and consultation.
                 </p>
               </div>
             </div>
@@ -282,20 +256,14 @@ export default function StyleguidePage() {
           {/* Frames */}
           <Block title="Frames">
             <p className="mb-8 max-w-(--container-prose) text-(--fg-muted)">
-              One dish on its own sits in{" "}
-              <code className="text-small">DishThali</code>: on the banana leaf
-              if it is vegetarian, on the lace doily otherwise. The menu, shown
-              as a list of dishes, uses{" "}
-              <code className="text-small">CapsuleCard</code>, with a banana
-              leaf under the vegetarian ones.
+              One dish on its own sits in <code className="text-small">DishThali</code>: on the banana leaf if it is
+              vegetarian, on the lace doily otherwise. The menu, shown as a list of dishes, uses{" "}
+              <code className="text-small">CapsuleCard</code>, with a banana leaf under the vegetarian ones.
             </p>
             <div className="grid items-end gap-10 sm:grid-cols-2">
               <figure>
                 <DishThali diet={lambLeg.diet}>
-                  <Fill
-                    photo={photos.lambLegPilauC}
-                    sizes="(min-width: 640px) 34vw, 80vw"
-                  />
+                  <Fill photo={photos.lambLegPilauC} sizes="(min-width: 640px) 34vw, 80vw" />
                 </DishThali>
                 <figcaption className="mt-3 text-center text-small text-(--fg-muted)">
                   DishThali · non-veg → doily
@@ -303,10 +271,7 @@ export default function StyleguidePage() {
               </figure>
               <figure>
                 <DishThali diet={papri.diet}>
-                  <Fill
-                    photo={photos.papriChaat}
-                    sizes="(min-width: 640px) 22vw, 50vw"
-                  />
+                  <Fill photo={photos.papriChaat} sizes="(min-width: 640px) 22vw, 50vw" />
                 </DishThali>
                 <figcaption className="mt-3 text-center text-small text-(--fg-muted)">
                   DishThali · veg → banana leaf
@@ -316,40 +281,18 @@ export default function StyleguidePage() {
 
             <ul className="mt-16 grid grid-cols-1 gap-10 sm:grid-cols-3">
               <li>
-                <CapsuleCard
-                  title={lambLeg.name}
-                  diet={lambLeg.diet}
-                  meta={meta(lambLeg)}
-                  badge={<SpecialBadge />}
-                >
-                  <Fill
-                    photo={photos.lambLegPilauA}
-                    sizes="(min-width: 640px) 22vw, 70vw"
-                  />
+                <CapsuleCard title={lambLeg.name} diet={lambLeg.diet} meta={meta(lambLeg)} badge={<SpecialBadge />}>
+                  <Fill photo={photos.lambLegPilauA} sizes="(min-width: 640px) 22vw, 70vw" />
                 </CapsuleCard>
               </li>
               <li>
-                <CapsuleCard
-                  title={papri.name}
-                  diet={papri.diet}
-                  meta={meta(papri)}
-                >
-                  <Fill
-                    photo={photos.papriChaat}
-                    sizes="(min-width: 640px) 22vw, 70vw"
-                  />
+                <CapsuleCard title={papri.name} diet={papri.diet} meta={meta(papri)}>
+                  <Fill photo={photos.papriChaat} sizes="(min-width: 640px) 22vw, 70vw" />
                 </CapsuleCard>
               </li>
               <li>
-                <CapsuleCard
-                  title={chapli.name}
-                  diet={chapli.diet}
-                  meta={meta(chapli)}
-                >
-                  <Fill
-                    photo={photos.chapliKebab}
-                    sizes="(min-width: 640px) 22vw, 70vw"
-                  />
+                <CapsuleCard title={chapli.name} diet={chapli.diet} meta={meta(chapli)}>
+                  <Fill photo={photos.chapliKebab} sizes="(min-width: 640px) 22vw, 70vw" />
                 </CapsuleCard>
               </li>
             </ul>
@@ -377,10 +320,8 @@ export default function StyleguidePage() {
           {/* Word ornament */}
           <Block title="Word ornament">
             <p className="mb-8 max-w-(--container-prose) text-(--fg-muted)">
-              Taste, tradition and service in Urdu, Punjabi, Hindi, Bengali,
-              Pashto, Sindhi, Tamil and Sinhala, as a faint field behind the
-              hero headline. Decorative only; screen readers hear the English
-              once.
+              Taste, tradition and service in Urdu, Punjabi, Hindi, Bengali, Pashto, Sindhi, Tamil and Sinhala, as a
+              faint field behind the hero headline. Decorative only; screen readers hear the English once.
             </p>
             <div
               data-tone="ink"
@@ -402,18 +343,12 @@ export default function StyleguidePage() {
           {/* Motion */}
           <Block title="Motion">
             <p className="max-w-(--container-prose) text-(--fg-muted)">
-              Fade and a 16px rise, 900ms, eased{" "}
-              <code className="text-small">cubic-bezier(0.22, 1, 0.36, 1)</code>
-              , staggered 80ms, once only. Instant with reduced motion.
+              Fade and a 16px rise, 900ms, eased <code className="text-small">cubic-bezier(0.22, 1, 0.36, 1)</code>,
+              staggered 80ms, once only. Instant with reduced motion.
             </p>
             <ol className="mt-8 grid gap-4 sm:grid-cols-3">
               {["Welcome drinks", "Starters", "Chai"].map((label, i) => (
-                <Reveal
-                  as="li"
-                  index={i}
-                  key={label}
-                  className="border-t border-(--accent) pt-4 font-display text-h3"
-                >
+                <Reveal as="li" index={i} key={label} className="border-t border-(--accent) pt-4 font-display text-h3">
                   {label}
                 </Reveal>
               ))}
@@ -427,10 +362,7 @@ export default function StyleguidePage() {
         <Section key={tone} tone={tone} aria-labelledby={`tone-${tone}`}>
           <div className="container-site grid gap-10 md:grid-cols-[12rem_1fr] md:gap-12">
             <div>
-              <h2
-                id={`tone-${tone}`}
-                className="font-sans text-small font-semibold tracking-wide capitalize"
-              >
+              <h2 id={`tone-${tone}`} className="font-sans text-small font-semibold tracking-wide capitalize">
                 {tone}
               </h2>
               <p className="mt-1 text-small text-(--fg-muted)">{note}</p>
@@ -441,8 +373,7 @@ export default function StyleguidePage() {
                 Cooked in front of your <em>guests</em>.
               </h3>
               <p className="mt-5 max-w-(--container-prose)">
-                Champ, tawa, BBQ, jalebi and gol gappe, cooked in front of your
-                guests.
+                Champ, tawa, BBQ, jalebi and gol gappe, cooked in front of your guests.
               </p>
               <p className="mt-2 max-w-(--container-prose) text-small text-(--fg-muted)">
                 Secondary text. Live stations are priced on request.
@@ -458,18 +389,10 @@ export default function StyleguidePage() {
                 </Button>
               </div>
               <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-4">
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  icon={<Icon name="phone" width={16} height={16} />}
-                >
+                <Button variant="secondary" size="sm" icon={<Icon name="phone" width={16} height={16} />}>
                   Call
                 </Button>
-                <Button
-                  variant="secondary"
-                  size="sm"
-                  icon={<Icon name="whatsapp" width={16} height={16} />}
-                >
+                <Button variant="secondary" size="sm" icon={<Icon name="whatsapp" width={16} height={16} />}>
                   WhatsApp
                 </Button>
                 <Button size="sm" disabled>
@@ -482,10 +405,7 @@ export default function StyleguidePage() {
                 <SpecialBadge />
                 <span className="text-(--accent-text)">+£6 per guest</span>
                 <span>
-                  Phone:{" "}
-                  <TbcText note="Kashas Events phone number">
-                    0XXXX XXXXXX
-                  </TbcText>
+                  Phone: <TbcText note="Kashas Events phone number">0XXXX XXXXXX</TbcText>
                 </span>
               </div>
               <div className="mt-10">
