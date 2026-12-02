@@ -22,10 +22,7 @@ export function TbcText({
     <span
       title={`To be confirmed: ${note}`}
       data-tbc={note}
-      className={cn(
-        "decoration-(--accent) underline decoration-dashed decoration-1 underline-offset-4",
-        className,
-      )}
+      className={cn("decoration-(--accent) underline decoration-dashed decoration-1 underline-offset-4", className)}
     >
       [TBC]{children ? <> {children}</> : null}
     </span>

@@ -17,7 +17,7 @@ export function IntroStatement() {
     >
       <div className="container-site grid md:grid-cols-[1.1fr_0.9fr] md:gap-x-10 lg:gap-x-16">
         <div className="max-w-[42rem]">
-          <p className="eyebrow">From the family behind Kashas Royal and Imperial House</p>
+          <p className="eyebrow">Outdoor and event catering, London and Essex</p>
           <GoldRule align="start" className="mt-5" />
           <h2
             id="intro-title"

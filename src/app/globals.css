@@ -366,6 +366,22 @@
   }
 }
 
+/* A doily's scalloped edge along the top of a section (the footer): the
+   section is pulled up by one scallop so the ground above shows between
+   the scallops, whatever colour it is. */
+@utility scallop-top {
+  --scallop: 12px;
+  margin-top: calc(var(--scallop) * -1);
+  -webkit-mask:
+    radial-gradient(circle at 50% 100%, #000 calc(var(--scallop) - 0.5px), transparent var(--scallop)) 50% 0 /
+      calc(var(--scallop) * 2) var(--scallop) repeat-x,
+    linear-gradient(#000 0 0) 0 var(--scallop) / 100% 100% no-repeat;
+  mask:
+    radial-gradient(circle at 50% 100%, #000 calc(var(--scallop) - 0.5px), transparent var(--scallop)) 50% 0 /
+      calc(var(--scallop) * 2) var(--scallop) repeat-x,
+    linear-gradient(#000 0 0) 0 var(--scallop) / 100% 100% no-repeat;
+}
+
 /* Gold underline that grows on hover (text links) */
 @utility link-gold {
   text-decoration-line: underline;

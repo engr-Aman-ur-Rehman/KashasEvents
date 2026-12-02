@@ -67,6 +67,8 @@ export const site = {
       area: "Romford",
       capacity: "Up to 400 guests",
       url: "https://kashasroyal.com",
+      // Venue reviews (docs/BRAND.md): show only as Kashas Royal's, never as the caterer's.
+      reviews: "4.4★ on Google from 130+ reviews, 4.8★ on Tagvenue",
     },
     {
       name: "Imperial House Banqueting",

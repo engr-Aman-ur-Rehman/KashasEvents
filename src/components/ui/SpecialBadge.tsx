@@ -5,7 +5,7 @@ export function SpecialBadge({ className }: { className?: string }) {
   return (
     <span
       className={cn(
-        "inline-flex items-center gap-1.5 rounded-btn bg-chilli py-0.5 pr-2 pl-1.5 text-[0.6875rem] leading-5 font-semibold tracking-[0.16em] text-parchment uppercase",
+        "inline-flex items-center gap-1.5 whitespace-nowrap rounded-btn bg-chilli py-0.5 pr-2 pl-1.5 text-[0.6875rem] leading-5 font-semibold tracking-[0.16em] text-parchment uppercase",
         className,
       )}
     >

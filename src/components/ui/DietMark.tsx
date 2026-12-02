@@ -11,7 +11,13 @@ function Leaf() {
   return (
     <g>
       <path d="M5.4 18.6C4.7 10.4 10.1 4.7 19.4 4.5C19.6 13.6 13.8 19.3 5.4 18.6Z" fill="currentColor" />
-      <path d="M6.4 17.6C9.7 14.1 12.8 10.9 16.7 7.4" fill="none" stroke="#F6F0E4" strokeWidth="1.15" strokeLinecap="round" />
+      <path
+        d="M6.4 17.6C9.7 14.1 12.8 10.9 16.7 7.4"
+        fill="none"
+        stroke="#F6F0E4"
+        strokeWidth="1.15"
+        strokeLinecap="round"
+      />
       <path
         d="M10.3 13.7L10 10.5M13.1 10.9L13.4 8.5M10.3 13.7L13.4 14M13.1 10.9L16.1 11.2"
         fill="none"
@@ -35,7 +41,14 @@ function ChickenLeg() {
         fill="currentColor"
       />
       {/* skin highlight */}
-      <path d="M12.4 6.6C13.7 5 15.6 4.1 17.6 4.2" fill="none" stroke="#F6F0E4" strokeWidth="1.1" strokeLinecap="round" opacity="0.7" />
+      <path
+        d="M12.4 6.6C13.7 5 15.6 4.1 17.6 4.2"
+        fill="none"
+        stroke="#F6F0E4"
+        strokeWidth="1.1"
+        strokeLinecap="round"
+        opacity="0.7"
+      />
       {/* bone */}
       <path d="M10.2 14.6L5.8 19" stroke="currentColor" strokeWidth="2.1" strokeLinecap="round" />
       {/* knuckle */}

@@ -208,6 +208,7 @@ export type PhotoKey = keyof typeof photos;
 export const videos = {
   jalebiLive: {
     src: "/video/jalebi-live-station.mp4",
+    poster: "/video/jalebi-live-station-poster.jpg", // frame at 4s
     width: 576,
     height: 1024,
     seconds: 12.6,
