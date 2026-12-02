@@ -21,7 +21,7 @@ function ColumnHeading({ children }: { children: React.ReactNode }) {
  */
 export function SiteFooter() {
   const whatsapp = whatsappHref("Hello Kashas Events, I'd like to ask about catering for an event.");
-  const spread = photos.overheadSpread;
+  const spread = photos.lambLegPilauC; // not the hero spread, so the home page never shows one photo twice
 
   return (
     <footer

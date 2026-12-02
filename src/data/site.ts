@@ -2,6 +2,13 @@
 
 export const SHOW_TESTIMONIALS = false; // keep false until real testimonials arrive
 
+/** The faint taste · tradition · service field behind the home hero headline. Set false to remove it. */
+export const SHOW_HERO_ORNAMENT = true;
+
+/** Supporting line under the hero tagline (docs/CONTENT.md §5). */
+export const heroSupport =
+  "Cooked fresh and served by our own team at your venue, marquee or home, across London and Essex.";
+
 /**
  * Approved taglines (client, Dec 2026). Never use the word "dawat" anywhere on
  * the site: a close competitor trades under that name.
@@ -10,7 +17,11 @@ export const SHOW_TESTIMONIALS = false; // keep false until real testimonials ar
  *   intro  → opens the home page intro statement
  */
 export const taglines = {
-  hero: { headline: "You host the gathering.", accent: "gathering", line: "We bring the taste, the tradition, and the service." },
+  hero: {
+    headline: "You host the gathering.",
+    accent: "gathering",
+    line: "We bring the taste, the tradition, and the service.",
+  },
   brand: "Authentic taste, timeless tradition, and dedicated service, wherever you celebrate.",
   intro: "From our kitchen to your celebration: unforgettable taste, proud tradition, and effortless service.",
 } as const;

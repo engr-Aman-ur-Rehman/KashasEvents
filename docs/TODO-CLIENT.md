@@ -42,3 +42,13 @@ Claude Code adds to this list whenever it uses a placeholder. Get these answered
 - [ ] Confirm the dish names used in photo alt text (e.g. kheer, Russian salad, chapli kebab, gulab jamun with kulfi)
 - [x] Videos reviewed: 12.6s of jalebi piped into hot oil at a live station (`public/video/jalebi-live-station.mp4`, purple cast) and two 2–3s pans of the roast lamb leg (`lamb-leg-savoy-a/b.mp4`). More short station clips (tawa, champ, gol gappe) would be very welcome, shot in portrait
 - [ ] Still missing: long banquet table / buffet line (hero), chai being poured, jalebi frying, gol gappe station with guests, outdoor marquee, staff serving tables, kitchen team photo, venue exteriors/interiors
+
+## Home page copy to approve (Step 4, Dec 2026)
+- [ ] Course timeline lines, written for the site (no new facts; please check tone):
+  - Welcome drinks: "Fresh juices and mocktails on trays, waiting as your guests arrive."
+  - Starters: "Chaat bright with tamarind and mint, kebabs and tikka served hot."
+  - Dessert: "Warm gulab jamun, and kheer scattered with pistachio."
+  - Chai: "Kashmiri pink chai to close the night."
+  (Canapés and Mains reuse the menu's own course lines.)
+- [ ] Timeline heading "How the evening unfolds." and intro eyebrow "From the family behind Kashas Royal and Imperial House"
+- [ ] Chai photo for the last timeline stop (shown as a placeholder plate for now)
