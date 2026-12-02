@@ -1,0 +1,42 @@
+# Questions for the client (Kashas Events)
+
+Claude Code adds to this list whenever it uses a placeholder. Get these answered before launch.
+
+## Contact & brand
+- [ ] Kashas Events phone, WhatsApp and email
+- [ ] Logo files (SVG preferred). Until then we use a typographic wordmark.
+- [ ] Social handles for Kashas Events
+- [ ] OK to use the Urdu word دعوت (*dawat*) as a decorative ornament?
+
+## Food & service
+- [ ] Is all Kashas Events catering 100% halal? Exact wording / certification?
+- [ ] Are "Exclusive selection" prices **per guest** supplements?
+- [ ] "Any 3 drinks or canapés for £5": is that per guest?
+- [ ] Is there a base per-head price or package to show? (Currently: "Tailored quote")
+- [ ] Minimum guest numbers for outdoor catering
+- [ ] Do you supply waiting staff, crockery, cutlery, chafing dishes, tables/linen?
+- [ ] Do you need a kitchen at the venue, or do you bring mobile cooking equipment?
+- [ ] Is the tasting free or chargeable? Does it count towards the booking?
+- [ ] Service radius and any travel charges
+- [ ] Which religious/community events and wake receptions should be listed?
+- [ ] Approve the menu spelling corrections (docs/CONTENT.md §4)
+- [ ] How many standard **mains, rice, naan and desserts** does a standard menu include? (Only Starters has a rule: "any 3". The Menu Builder treats the others as unlimited for now.)
+- [ ] Live stations list **Gol Gappe** and **Pani Puri** separately (Pani Puri is also a canapé). Keep both, or merge?
+- [ ] Can the Kashas Royal menu PDF be used as the download, or will there be a Kashas Events-branded version?
+
+## Trust
+- [ ] Confirm Food Hygiene Rating wording (5/5, Havering Council)
+- [ ] Is the 5/5 rating for the Romford kitchen only? What is the Croydon kitchen's rating?
+- [ ] Kashas Royal capacity: site.ts says "Up to 400 guests", BRAND.md says "400 standing / 350 banquet". Which wording?
+- [ ] Confirm the Kashas Suite link (`ihbanqueting.com/suites#kashas`)
+- [ ] Real testimonials (name or initials, event type, month/year) and permission to publish
+- [ ] Number of events catered / years of experience (only if accurate)
+
+## Photography
+- [ ] Photos from the shot list in docs/BRAND.md §7
+- [x] 23 photos and 3 videos received over WhatsApp (2 Dec 2026). Renamed copies are in `public/images/food/`, originals in `assets/client-originals/`, catalogue in `src/lib/images.ts`
+- [ ] Several photos show "Imperial House Banqueting" staff badges and look like hall events. OK to present them as Kashas Events catering (same kitchen and team)?
+- [ ] Several photos have a purple LED colour cast. OK to apply a light white-balance correction?
+- [ ] Confirm the dish names used in photo alt text (e.g. kheer, Russian salad, chapli kebab, gulab jamun with kulfi)
+- [x] Videos reviewed: 12.6s of jalebi piped into hot oil at a live station (`public/video/jalebi-live-station.mp4`, purple cast) and two 2–3s pans of the roast lamb leg (`lamb-leg-savoy-a/b.mp4`). More short station clips (tawa, champ, gol gappe) would be very welcome, shot in portrait
+- [ ] Still missing: long banquet table / buffet line (hero), chai being poured, jalebi frying, gol gappe station with guests, outdoor marquee, staff serving tables, kitchen team photo, venue exteriors/interiors

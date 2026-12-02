@@ -1,0 +1,287 @@
+@import "tailwindcss";
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Kashas Events · "Saffron Hour" design tokens (docs/BRAND.md §4)
+   Palette and fonts are fixed by the brief. Do not add new hues here:
+   derived tints are color-mix() of these tokens only.
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@theme {
+  /* Colour */
+  --color-parchment: #f6f0e4;
+  --color-cream: #ece3d0;
+  --color-ink: #1a1813;
+  --color-ink-soft: #5f584a;
+  --color-cardamom: #2f3b26;
+  --color-gold: #c89b3c;
+  --color-gold-deep: #7f6120;
+  --color-saffron: #e3b45c;
+  --color-chilli: #8e2f23;
+  --color-leaf: #3e7a3a;
+
+  /* Type scale: fluid between 375px and 1440px */
+  --text-display: clamp(3.5rem, 2.26rem + 5.28vw, 7rem);
+  --text-display--line-height: 0.98;
+  --text-display--letter-spacing: -0.02em;
+  --text-h1: clamp(2.75rem, 1.99rem + 3.29vw, 5rem);
+  --text-h1--line-height: 1.02;
+  --text-h1--letter-spacing: -0.015em;
+  --text-h2: clamp(2.125rem, 1.64rem + 2.07vw, 3.5rem);
+  --text-h2--line-height: 1.06;
+  --text-h2--letter-spacing: -0.01em;
+  --text-h3: clamp(1.375rem, 1.25rem + 0.56vw, 1.75rem);
+  --text-h3--line-height: 1.15;
+  --text-lede: clamp(1.25rem, 1.06rem + 0.8vw, 1.75rem);
+  --text-lede--line-height: 1.45;
+  --text-body: clamp(1.0625rem, 1.04rem + 0.09vw, 1.125rem);
+  --text-body--line-height: 1.65;
+  --text-small: 0.875rem;
+  --text-small--line-height: 1.5;
+  --text-eyebrow: 0.8125rem;
+  --text-eyebrow--line-height: 1.3;
+  --text-eyebrow--letter-spacing: 0.2em;
+
+  /* Shape */
+  --radius-btn: 2px;
+  --radius-card: 6px;
+  --radius-img: 4px;
+
+  /* Rhythm */
+  --spacing-section: clamp(4.5rem, 3.1rem + 6vw, 9rem);
+  --spacing-gutter: clamp(1.25rem, 0.8rem + 2vw, 2.5rem);
+  --container-prose: 38rem;
+  --container-site: 82rem;
+
+  /* Motion: editorial, never bouncy */
+  --ease-saffron: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-slow: 900ms;
+  --duration-base: 600ms;
+  --duration-quick: 240ms;
+
+  --animate-rise: rise var(--duration-slow) var(--ease-saffron) both;
+  --animate-slow-zoom: slow-zoom 12s var(--ease-saffron) both;
+  --animate-plate: plate 600ms var(--ease-saffron);
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+  @keyframes slow-zoom {
+    from {
+      transform: scale(1);
+    }
+    to {
+      transform: scale(1.06);
+    }
+  }
+  @keyframes plate {
+    0% {
+      box-shadow: 0 0 0 0 color-mix(in oklab, var(--color-gold) 55%, transparent);
+    }
+    100% {
+      box-shadow: 0 0 0 12px color-mix(in oklab, var(--color-gold) 0%, transparent);
+    }
+  }
+}
+
+/* Filled in at runtime by next/font (see src/app/fonts.ts) */
+@theme inline {
+  --font-display: var(--font-bodoni), "Bodoni 72", Didot, Georgia, serif;
+  --font-sans: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Tones: a section declares its ground and everything inside reads these
+   variables, so components never need to know what they sit on.
+   --fg         body text
+   --fg-muted   secondary text (≥ 4.5:1 on the ground)
+   --accent     decorative gold: rules, diet-mark frames, button fill
+   --accent-text  small gold text: eyebrows, prices, links (≥ 4.5:1)
+   --line       hairlines and borders
+   --surface    a card sitting on this ground
+   ─────────────────────────────────────────────────────────────────────────── */
+
+@layer base {
+  :root,
+  [data-tone="parchment"] {
+    --ground: var(--color-parchment);
+    --fg: var(--color-ink);
+    --fg-muted: var(--color-ink-soft);
+    --accent: var(--color-gold);
+    --accent-text: var(--color-gold-deep);
+    --line: color-mix(in oklab, var(--color-gold) 45%, var(--color-parchment));
+    --surface: var(--color-cream);
+  }
+  [data-tone="cream"] {
+    --ground: var(--color-cream);
+    --fg: var(--color-ink);
+    --fg-muted: var(--color-ink-soft);
+    --accent: var(--color-gold);
+    --accent-text: var(--color-gold-deep);
+    --line: color-mix(in oklab, var(--color-gold) 50%, var(--color-cream));
+    --surface: var(--color-parchment);
+  }
+  [data-tone="cardamom"] {
+    --ground: var(--color-cardamom);
+    --fg: var(--color-parchment);
+    --fg-muted: color-mix(in oklab, var(--color-parchment) 78%, var(--color-cardamom));
+    --accent: var(--color-gold);
+    --accent-text: var(--color-saffron);
+    --line: color-mix(in oklab, var(--color-gold) 45%, var(--color-cardamom));
+    --surface: color-mix(in oklab, var(--color-cardamom) 88%, var(--color-ink));
+  }
+  [data-tone="ink"] {
+    --ground: var(--color-ink);
+    --fg: var(--color-parchment);
+    --fg-muted: color-mix(in oklab, var(--color-parchment) 72%, var(--color-ink));
+    --accent: var(--color-gold);
+    --accent-text: var(--color-saffron);
+    --line: color-mix(in oklab, var(--color-gold) 38%, var(--color-ink));
+    --surface: color-mix(in oklab, var(--color-ink) 86%, var(--color-cardamom));
+  }
+
+  [data-tone] {
+    background-color: var(--ground);
+    color: var(--fg);
+  }
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    text-rendering: optimizeLegibility;
+    scroll-padding-top: 5rem;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    font-size: var(--text-body);
+    line-height: var(--text-body--line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    font-family: var(--font-display);
+    font-weight: 400;
+    font-optical-sizing: auto;
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-saffron) 55%, transparent);
+    color: var(--color-ink);
+  }
+
+  /* Visible, on-brand focus everywhere */
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+    border-radius: 2px;
+  }
+
+  /* Elements opt in to the scroll reveal; hidden only when JS can reveal them */
+  @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+    [data-reveal]:not([data-shown]) {
+      opacity: 0;
+      transform: translateY(16px);
+    }
+    [data-reveal] {
+      transition:
+        opacity var(--duration-slow) var(--ease-saffron),
+        transform var(--duration-slow) var(--ease-saffron);
+      transition-delay: calc(var(--reveal-index, 0) * 80ms);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ───────────────────────────────────────────────────────────────────────────
+   Utilities
+   ─────────────────────────────────────────────────────────────────────────── */
+
+/* Paper grain for light grounds (about 3% visible) */
+@utility grain {
+  background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='180' height='180'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 0.10  0 0 0 0 0.09  0 0 0 0 0.07  0 0 0 .55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)' opacity='.06'/></svg>");
+  background-size: 180px 180px;
+}
+
+/* The tracked capitals from the client's printed menu */
+@utility eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-eyebrow);
+  line-height: var(--text-eyebrow--line-height);
+  letter-spacing: var(--text-eyebrow--letter-spacing);
+  font-weight: 600;
+  text-transform: uppercase;
+  color: var(--accent-text);
+}
+
+/* Mehrab arch mask. The crown keeps its proportions at any size: the top
+   is an SVG sized to the box width, and the rest is a plain rectangle. Needs
+   a container-type: inline-size ancestor (ArchFrame provides one). */
+@utility arch {
+  --arch-crown: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 56'><path d='M0 56V31C0 15 20 9.5 37 5.4C43.5 3.8 47.6 2.4 50 0C52.4 2.4 56.5 3.8 63 5.4C80 9.5 100 15 100 31V56Z'/></svg>");
+  -webkit-mask:
+    var(--arch-crown) top / 100% auto no-repeat,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - 55cqw) no-repeat;
+  mask:
+    var(--arch-crown) top / 100% auto no-repeat,
+    linear-gradient(#000 0 0) bottom / 100% calc(100% - 55cqw) no-repeat;
+}
+
+@utility container-site {
+  width: 100%;
+  max-width: var(--container-site);
+  margin-inline: auto;
+  padding-inline: var(--spacing-gutter);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}
+
+/* Gold underline that grows on hover (text links) */
+@utility link-gold {
+  text-decoration-line: underline;
+  text-decoration-color: color-mix(in oklab, var(--accent) 70%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+  transition:
+    text-decoration-thickness var(--duration-quick) var(--ease-saffron),
+    text-decoration-color var(--duration-quick) var(--ease-saffron);
+  &:hover {
+    text-decoration-color: var(--accent);
+    text-decoration-thickness: 2px;
+  }
+}
