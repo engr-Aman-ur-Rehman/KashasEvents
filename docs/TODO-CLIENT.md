@@ -6,7 +6,9 @@ Claude Code adds to this list whenever it uses a placeholder. Get these answered
 - [ ] Kashas Events phone, WhatsApp and email
 - [ ] Logo files (SVG preferred). Until then we use a typographic wordmark.
 - [ ] Social handles for Kashas Events
-- [ ] OK to use the Urdu word دعوت (*dawat*) as a decorative ornament?
+- [x] ~~Urdu word دعوت as ornament~~: dropped (competitor name). Replaced by taste · tradition · service in eight languages
+- [ ] Native-speaker check of the ornament words in `src/data/words.ts`: Punjabi, Hindi, Bengali, Pashto, Sindhi, Tamil, Sinhala (Urdu supplied by you)
+- [ ] Punjabi: we used Gurmukhi script (ਸੁਆਦ). Would you prefer Shahmukhi (Urdu-style script), or both?
 
 ## Food & service
 - [ ] Is all Kashas Events catering 100% halal? Exact wording / certification?

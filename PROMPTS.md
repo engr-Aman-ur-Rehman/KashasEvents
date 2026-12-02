@@ -71,7 +71,7 @@ Build the design system first, before any real page.
 
 1. Set up fonts with next/font: Bodoni Moda (display, include italic and the opsz axis), Hanken Grotesk (body). Add Noto Nastaliq Urdu only for the decorative ornament, loaded only where used.
 2. Put all colour, type-scale, spacing, radius, shadow and motion tokens from docs/BRAND.md into globals.css using Tailwind v4 @theme.
-3. Build these ui/ components: Button (primary, secondary, text-link), Eyebrow, GoldRule (the short 64px gold line), ArchFrame (Mughal arch mask for images), JaaliPattern (original geometric SVG lattice), DietMark (veg/non-veg), Section (light/cream/cardamom/ink variants with correct text colours), ImagePlaceholder, Wordmark (typographic KASHAS / EVENTS logo).
+3. Build these ui/ components: Button (primary, secondary, text-link), Eyebrow, GoldRule (the short 64px gold line), PlateFrame (brass thali frames, doily thali as the signature; replaced ArchFrame in Dec 2026), JaaliPattern (original geometric SVG lattice), DietMark (veg/non-veg), Section (light/cream/cardamom/ink variants with correct text colours), ImagePlaceholder, Wordmark (typographic KASHAS / EVENTS logo).
 4. Create a /styleguide page that shows every token and component on both light and dark backgrounds.
 
 Then use the webapp-testing skill: open /styleguide at 375px and 1440px, take screenshots, check contrast and console errors, and fix issues. Show me the screenshots.
@@ -101,7 +101,7 @@ Use the frontend-design skill for craft. Then test with webapp-testing at 375, 7
 ```
 Build the first half of the home page, section by section, following docs/BRAND.md §5–6 and the copy in docs/CONTENT.md §5:
 
-1. HERO (ink background): headline "The dawat comes to you." with "dawat" in Bodoni italic, gold accent. The sub-line and two buttons from CONTENT.md. The main image inside an ArchFrame (placeholder for now), with a very slow scale animation. The faint Nastaliq دعوت ornament behind the headline (behind a flag so we can remove it). Headline words fade in one by one. It must look stunning at 375px, not just on desktop.
+1. HERO (ink background): headline "You host the gathering." with "gathering" in Bodoni italic, gold accent, and "We bring the taste, the tradition, and the service." beneath (taglines in src/data/site.ts). Two buttons from CONTENT.md. The main image in a DoilyThali frame, with a very slow scale animation. The faint WordOrnament field (taste · tradition · service in eight languages) behind the headline. Headline words fade in one by one. It must look stunning at 375px, not just on desktop. Never use the word "dawat".
 2. INTRO STATEMENT (parchment): a large editorial Bodoni paragraph, with a small eyebrow and gold rule.
 3. COURSE TIMELINE: a vertical gold line from Welcome drinks → Canapés → Starters → Mains → Dessert → Chai. Each stop has a course name, one sensory line, 3 example dishes pulled from src/data/menu.ts, and a photo placeholder. On desktop, alternate left/right. On mobile, a single column with the line on the left. Reveal each stop on scroll.
 
@@ -113,7 +113,7 @@ Avoid the generic patterns listed in CLAUDE.md. Use webapp-testing to screenshot
 ```
 Continue the home page:
 
-4. LIVE STATIONS (cardamom background with jaali pattern): "Cooked in front of your guests." A horizontal scroll-snap row of arched cards, one per live station in menu.ts, each with a one-line sensory caption. Arrow controls on desktop and swipe on mobile. Link to /live-stations.
+4. LIVE STATIONS (cardamom background with jaali pattern): "Cooked in front of your guests." A horizontal scroll-snap row of thali-framed cards, one per live station in menu.ts, each with a one-line sensory caption. Arrow controls on desktop and swipe on mobile. Link to /live-stations.
 5. SERVICE STYLES: 4 service styles from CONTENT.md. NOT four identical cards. Use an editorial layout: a large number + title + text, with one featured style getting an image.
 6. OCCASIONS: Weddings, Cultural nights, Private, Corporate, Community. An interactive list where hovering or tapping an occasion swaps the image beside it.
 7. MENU PREVIEW: a teaser of the Menu Builder (course tabs, 6 items, diet marks) with a CTA "Build your menu".
@@ -156,7 +156,7 @@ Then use webapp-testing to test: add 3 starters, try a 4th, filter veg only, ope
 ```
 Build /live-stations, /occasions and /about using the same design system. Give each page its own signature moment (see docs/BRAND.md §5):
 
-/live-stations: a dark cardamom hero ("Cooked in front of your guests."). Each station gets a large editorial block that alternates sides, with an arched image, a 2-line sensory description, "Great for: Mehndi nights / Walima / Corporate…", and an "Add to my menu" button that uses the same shortlist as /menu.
+/live-stations: a dark cardamom hero ("Cooked in front of your guests."). Each station gets a large editorial block that alternates sides, with a thali-framed image, a 2-line sensory description, "Great for: Mehndi nights / Walima / Corporate…", and an "Add to my menu" button that uses the same shortlist as /menu.
 
 /occasions: anchor sections for Weddings, Cultural nights, Private celebrations, Corporate, Community. Each has an image, a short paragraph, "Popular on the menu" (pulled from menu.ts), and a CTA. Write wedding copy that names the events (Nikkah, Mehndi, Barat, Walima…) naturally.
 
@@ -192,7 +192,7 @@ Add SEO following docs/CONTENT.md §6:
 - generateMetadata for every page (titles, descriptions, canonical URLs)
 - JSON-LD: Organization + LocalBusiness/catering with both addresses, areaServed London and Essex, sameAs sister sites, and FAQPage on /enquire
 - sitemap.ts and robots.ts
-- A designed OG image (opengraph-image.tsx): ink background, gold wordmark, "The dawat comes to you." Check it looks great when shared on WhatsApp.
+- A designed OG image (opengraph-image.tsx): ink background, gold wordmark, the brand tagline from src/data/site.ts and a doily-thali food photo. Check it looks great when shared on WhatsApp.
 - Favicon and app icons from the wordmark ("K" monogram in gold on cardamom)
 - A privacy page with a standard UK GDPR notice, with company details marked [TBC]
 ```

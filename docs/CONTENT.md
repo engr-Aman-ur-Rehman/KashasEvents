@@ -76,9 +76,16 @@ The printed menu had some typos. The data file uses the corrected spellings belo
 ## 5. Approved copy blocks (Claude may polish but keep the meaning)
 
 ### Hero
-**The *dawat* comes to you.**
-Royal banqueting hospitality, cooked fresh and served by our own team at your venue, marquee or home, across London and Essex.
+**You host the *gathering*.**
+We bring the taste, the tradition, and the service.
+Supporting line: Cooked fresh and served by our own team at your venue, marquee or home, across London and Essex.
 Buttons: **Build your menu** · **Get a quote**
+
+### Taglines (approved by the client, Dec 2026)
+- Brand line: Authentic taste, timeless tradition, and dedicated service, wherever you celebrate.
+- Hero: You host the gathering. We bring the taste, the tradition, and the service.
+- Intro opener: From our kitchen to your celebration: unforgettable taste, proud tradition, and effortless service.
+- **Never use the word "dawat"** (a competitor's name).
 
 ### Intro statement
 For years our family has fed weddings, mehndis and celebrations of hundreds of guests in our own halls in Romford and Croydon. Kashas Events brings that same kitchen and the same team to wherever you're celebrating, with the same care for every plate.
@@ -120,4 +127,4 @@ For years our family has fed weddings, mehndis and celebrations of hundreds of g
 - **Meta description (home):** "Outdoor and event catering from the family behind Kashas Royal and Imperial House. South Asian menus, live stations and full waiter service across London and Essex."
 - **Target phrases** (use naturally, never keyword-stuff): Asian wedding caterers London, Pakistani caterers Essex, Indian catering Croydon, outdoor catering Romford, mehndi catering, live tawa station hire, halal caterers London `[only if halal confirmed]`
 - **JSON-LD:** `Organization` + `FoodEstablishment`/`CateringService`-style `LocalBusiness` with **two** `PostalAddress` locations, `areaServed: ["London", "Essex"]`, `sameAs` sister sites
-- `sitemap.xml`, `robots.txt`, a canonical URL on every page, and a designed **OG image** (ink background, gold wordmark, arch-framed food photo) at 1200×630
+- `sitemap.xml`, `robots.txt`, a canonical URL on every page, and a designed **OG image** (ink background, gold wordmark, doily-thali food photo, brand line) at 1200×630

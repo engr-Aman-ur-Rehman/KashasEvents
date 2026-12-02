@@ -172,14 +172,21 @@
     -moz-osx-font-smoothing: grayscale;
   }
 
+  /* Bodoni Moda, bold: the client asked for more weight (Dec 2026).
+     Display sizes 700, smaller headings 600 so hairlines don't fill in. */
   h1,
   h2,
   h3,
-  h4 {
+  h4,
+  .font-display {
     font-family: var(--font-display);
-    font-weight: 400;
+    font-weight: 700;
     font-optical-sizing: auto;
     text-wrap: balance;
+  }
+  h3,
+  h4 {
+    font-weight: 600;
   }
   p {
     text-wrap: pretty;
@@ -242,19 +249,6 @@
   font-weight: 600;
   text-transform: uppercase;
   color: var(--accent-text);
-}
-
-/* Mehrab arch mask. The crown keeps its proportions at any size: the top
-   is an SVG sized to the box width, and the rest is a plain rectangle. Needs
-   a container-type: inline-size ancestor (ArchFrame provides one). */
-@utility arch {
-  --arch-crown: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 56'><path d='M0 56V31C0 15 20 9.5 37 5.4C43.5 3.8 47.6 2.4 50 0C52.4 2.4 56.5 3.8 63 5.4C80 9.5 100 15 100 31V56Z'/></svg>");
-  -webkit-mask:
-    var(--arch-crown) top / 100% auto no-repeat,
-    linear-gradient(#000 0 0) bottom / 100% calc(100% - 55cqw) no-repeat;
-  mask:
-    var(--arch-crown) top / 100% auto no-repeat,
-    linear-gradient(#000 0 0) bottom / 100% calc(100% - 55cqw) no-repeat;
 }
 
 @utility container-site {

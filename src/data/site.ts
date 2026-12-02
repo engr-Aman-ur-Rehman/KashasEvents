@@ -2,12 +2,22 @@
 
 export const SHOW_TESTIMONIALS = false; // keep false until real testimonials arrive
 
-/** Faint دعوت (dawat) ornament in Nastaliq. TODO(client): approval pending; set false to remove it everywhere. */
-export const SHOW_DAWAT_ORNAMENT = true;
+/**
+ * Approved taglines (client, Dec 2026). Never use the word "dawat" anywhere on
+ * the site: a close competitor trades under that name.
+ *   hero   → home hero: headline + line beneath
+ *   brand  → site-wide tagline: meta description, OG image, footer
+ *   intro  → opens the home page intro statement
+ */
+export const taglines = {
+  hero: { headline: "You host the gathering.", accent: "gathering", line: "We bring the taste, the tradition, and the service." },
+  brand: "Authentic taste, timeless tradition, and dedicated service, wherever you celebrate.",
+  intro: "From our kitchen to your celebration: unforgettable taste, proud tradition, and effortless service.",
+} as const;
 
 export const site = {
   name: "Kashas Events",
-  tagline: "The dawat comes to you.",
+  tagline: taglines.brand,
   description:
     "Outdoor and event catering from the family behind Kashas Royal and Imperial House. South Asian menus, live stations and full waiter service across London and Essex.",
   url: "https://kashasevents.com",

@@ -57,14 +57,19 @@ Kashas Events is the **outdoor and event catering arm** of a family-run hospital
 **Warm, confident, hospitable.** Like a respected family caterer who has fed thousands of guests, not a tech start-up.
 
 - Short sentences. Clear British English.
-- Use desi words naturally and without over-explaining: *dawat, mehndi, walima, dhol, chai, tawa, karahi*.
+- Use desi words naturally and without over-explaining: *mehndi, walima, dhol, chai, tawa, karahi*.
+- **Never use the word "dawat"** anywhere on the site (copy, alt text, metadata, ornament): a close competitor trades under that name.
 - Talk about **guests, families, plates, steam, the first serving**. Use sensory and specific detail.
 - Be specific: "Lamb chops grilled on site, served hot to every table" beats "delicious grilled options".
 
 **Banned words/phrases:** elevate, exquisite, culinary journey, unforgettable experience (max once on the entire site), seamless, bespoke solutions, tantalise, look no further, nestled, embark, delve, curated (except once if truly apt), game-changer.
 
-**Example headlines (use or improve):**
-- Hero: **"The dawat comes to you."** Sub: *Royal banqueting hospitality, cooked fresh and served by our own team at your venue, marquee or home, across London and Essex.*
+**Approved taglines (client, Dec 2026; in `src/data/site.ts` → `taglines`):**
+- Hero: **"You host the *gathering*."** with *"We bring the taste, the tradition, and the service."* beneath
+- Brand line (meta description, OG image, footer): *"Authentic taste, timeless tradition, and dedicated service, wherever you celebrate."*
+- Home intro opener: *"From our kitchen to your celebration: unforgettable taste, proud tradition, and effortless service."* (the site's one use of "unforgettable")
+
+**Other example headlines (use or improve):**
 - Alt hero: **"Hospitality, carried with care."**
 - Live stations: **"Cooked in front of your guests."**
 - Menu: **"Build your menu, course by course."**
@@ -97,21 +102,21 @@ It must feel like a **sister** of Kashas Royal (the client's favourite): ivory b
 
 ### Typography
 
-- **Display: "Bodoni Moda"** (Google Fonts, variable, use the optical size axis). High-contrast and royal, with the feel of a printed menu card. Use the *italic* for one emotive word per headline, e.g. "The *dawat* comes to you."
+- **Display: "Bodoni Moda", bold** (Google Fonts, variable, use the optical size axis). **Weight 700** for display, H1 and H2; **600** for H3 and smaller (client asked for more weight, Dec 2026). High-contrast and royal, with the feel of a printed menu card. Use the *italic* for one emotive word per headline, e.g. "You host the *gathering*."
 - **Body & UI: "Hanken Grotesk"** (Google Fonts). Clean, warm and very readable on mobile.
 - **Eyebrows/labels:** Hanken Grotesk, uppercase, 12–13px, letter-spacing 0.2em. Use `--color-gold-deep` on light backgrounds and `--color-gold`/`--color-saffron` on dark ones. This echoes the spaced capitals of the client's printed menu.
-- **Optional accent (confirm with client):** "Noto Nastaliq Urdu" for a single decorative word, **دعوت** (*dawat*, feast/invitation), used as a large, faint ornament in the hero or footer. Never use it for content.
+- **Word ornament (approved):** *taste · tradition · service* (Urdu ذائقہ · روایت · تواضع) in Urdu, Punjabi (Gurmukhi), Hindi, Bengali, Pashto, Sindhi, Tamil and Sinhala, set small and faint. Words live in `src/data/words.ts`; fonts are Noto scripts loaded only by `<WordOrnament>`. Decorative only, never content. Translations other than Urdu need a native-speaker check.
 
 **Type scale (fluid with clamp):** Display XL 56–112px, H1 44–80px, H2 34–56px, H3 22–28px, Body 17–18px (line-height 1.65), Small 14px. Headlines use line-height 1.0–1.1 and slight negative tracking.
 
 ### Shape, texture & motifs
 
-- **Mehrab arch frames:** selected hero and feature photos sit inside a pointed Mughal arch (CSS `clip-path` or SVG mask). This is the brand's signature shape. Use it on at most 1–2 images per page.
+- **Thali frames (replace the arch, Dec 2026):** food is shown from above in a beaded brass (or clay) thali. The signature is the **doily thali**: the thali on a scalloped lace doily. Variants in `src/components/ui/PlateFrame.tsx`: `Plate`, `DoilyThali`, `LeafThali` (on a banana leaf), `WaveCard` (photo ending in a soft wave) and `CapsuleCard` (tall stadium card, thali at the top). Overhead photos work best.
 - **Gold hairline rule:** a short 64px centred gold line between sections and menu courses, taken from the client's printed menu.
 - **Jaali lattice:** an original, geometric lattice SVG pattern at 4–6% opacity on dark sections only.
 - **Subtle paper grain** on parchment sections (CSS noise, around 3% opacity).
-- **Corners:** buttons 2px, cards 6px, images inside arches or 4px. No pill buttons.
-- **Diet marks:** use the familiar South Asian convention. **Veg** = green square outline with a dot, and **Non-veg** = chilli square outline with a triangle. It's instantly recognisable to the audience. Always include text for screen readers.
+- **Corners:** buttons 2px, cards 6px, images inside thali frames or 4px. No pill buttons.
+- **Diet seals (Dec 2026):** a small round seal on a parchment disc. **Veg** = a leaf in leaf green; **Non-veg** = a chicken leg in chilli. Shape and colour both differ, so they read without colour vision. Always include text for screen readers.
 
 ### Buttons & links
 
@@ -131,11 +136,11 @@ It must feel like a **sister** of Kashas Royal (the client's favourite): ivory b
 ## 5. Signature details (each page needs at least one)
 
 1. **Menu Builder** (`/menu`): Browse the full menu by course, filter Veg / Non-veg, and see "Exclusive selections" with their per-guest supplement. Tap items to add them to **"Your menu"**, a shortlist drawer that respects the rules (e.g. *Starters: choose any 3*). The shortlist can be sent straight into the enquiry form, shared to WhatsApp as formatted text, or printed as a clean menu card. **This is the site's hero feature.**
-2. **"Cooked in front of your guests"**: a dark cardamom section with the live stations shown as a horizontal scroll of arched image cards, each with a one-line sensory caption.
+2. **"Cooked in front of your guests"**: a dark cardamom section with the live stations shown as a horizontal scroll of thali-framed cards, each with a one-line sensory caption. The jalebi clip (`public/video/jalebi-live-station.mp4`) can play muted inside one.
 3. **Course timeline** on the home page: a vertical gold line running from *Welcome drinks → Canapés → Starters → Mains → Dessert → Chai*, like the evening unfolding, with a photo at each stop.
 4. **Family of venues strip:** three venue cards with their crests/names, linking out to sister sites, to show heritage and scale.
 5. **Service-area map:** a simple stylised SVG of London & Essex with the two kitchens marked (Romford and Croydon) and a soft gold radius. No heavy map library.
-6. **Hero ornament:** a large faint دعوت in Nastaliq behind the headline (if approved).
+6. **Word ornament:** taste · tradition · service in eight languages, as a faint field behind the hero and/or a three-line band above the footer.
 
 ## 6. Page plan (site map)
 

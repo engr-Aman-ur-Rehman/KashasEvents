@@ -2,18 +2,18 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import { menu, formatPrice, type MenuItem } from "@/data/menu";
 import { photos } from "@/lib/images";
-import { ArchFrame } from "@/components/ui/ArchFrame";
 import { Button } from "@/components/ui/Button";
 import { DietMark } from "@/components/ui/DietMark";
 import { Eyebrow } from "@/components/ui/Eyebrow";
 import { GoldRule } from "@/components/ui/GoldRule";
 import { Icon } from "@/components/ui/Icon";
 import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
-import { Ornament } from "@/components/ui/Ornament";
+import { DoilyThali, Plate } from "@/components/ui/PlateFrame";
 import { Reveal } from "@/components/ui/Reveal";
 import { Section, type Tone } from "@/components/ui/Section";
 import { SpecialBadge } from "@/components/ui/SpecialBadge";
 import { TbcText } from "@/components/ui/TbcText";
+import { WordOrnament } from "@/components/ui/WordOrnament";
 import { Wordmark } from "@/components/ui/Wordmark";
 
 export const metadata: Metadata = {
@@ -79,7 +79,6 @@ export default function StyleguidePage() {
       {/* Masthead */}
       <Section tone="ink" className="overflow-hidden">
         <div className="container-site relative">
-          <Ornament className="absolute -top-6 right-0 text-[9rem] opacity-[0.07] sm:text-[14rem] md:-top-16" />
           <Wordmark size="lg" />
           <h1 className="mt-14 text-h1">
             Saffron Hour, <em className="text-saffron">in parts</em>
@@ -113,9 +112,9 @@ export default function StyleguidePage() {
           <Block title="Type">
             <div className="space-y-10">
               <div>
-                <Eyebrow>Display · Bodoni Moda · 56–112px</Eyebrow>
+                <Eyebrow>Display · Bodoni Moda bold · 56–112px</Eyebrow>
                 <p className="mt-3 font-display text-display">
-                  The <em>dawat</em> comes to you.
+                  You host the <em>gathering</em>.
                 </p>
               </div>
               <div>
@@ -131,7 +130,7 @@ export default function StyleguidePage() {
                 </p>
               </div>
               <div>
-                <Eyebrow>H3 · 22–28px</Eyebrow>
+                <Eyebrow>H3 · 22–28px · weight 600</Eyebrow>
                 <p className="mt-3 font-display text-h3">Welcome drinks & canapés</p>
               </div>
               <div className="max-w-(--container-prose)">
@@ -176,28 +175,38 @@ export default function StyleguidePage() {
             </p>
           </Block>
 
-          {/* Shapes */}
-          <Block title="Arch, placeholder, rule">
-            <div className="grid items-end gap-8 sm:grid-cols-[1.1fr_0.9fr]">
+          {/* Frames */}
+          <Block title="Frames, placeholder, rule">
+            <div className="grid items-center gap-10 sm:grid-cols-[1.15fr_0.85fr]">
               <figure>
-                <ArchFrame keyline ratio="3 / 4">
+                <DoilyThali>
                   <Image
                     src={photos.overheadSpread.src}
                     alt={photos.overheadSpread.alt}
                     fill
-                    sizes="(min-width: 640px) 40vw, 90vw"
+                    sizes="(min-width: 640px) 34vw, 70vw"
                     className="object-cover"
                     style={{ objectPosition: photos.overheadSpread.position }}
                   />
-                </ArchFrame>
-                <figcaption className="mt-3 text-small text-(--fg-muted)">ArchFrame with keyline · real photo</figcaption>
+                </DoilyThali>
+                <figcaption className="mt-3 text-center text-small text-(--fg-muted)">
+                  DoilyThali · the signature frame
+                </figcaption>
               </figure>
-              <figure>
-                <ArchFrame ratio="4 / 5">
-                  <ImagePlaceholder caption="Kashmiri pink chai being poured" />
-                </ArchFrame>
-                <figcaption className="mt-3 text-small text-(--fg-muted)">ArchFrame · ImagePlaceholder</figcaption>
-              </figure>
+              <div className="grid grid-cols-2 gap-6 sm:grid-cols-1">
+                <figure>
+                  <Plate>
+                    <Image src={photos.kheer.src} alt={photos.kheer.alt} fill sizes="30vw" className="object-cover" />
+                  </Plate>
+                  <figcaption className="mt-3 text-center text-small text-(--fg-muted)">Plate · brass</figcaption>
+                </figure>
+                <figure>
+                  <Plate finish="clay">
+                    <ImagePlaceholder caption="Kashmiri pink chai" className="[&>span:last-child]:m-[22%] [&>span:last-child]:text-center" />
+                  </Plate>
+                  <figcaption className="mt-3 text-center text-small text-(--fg-muted)">Plate · clay · placeholder</figcaption>
+                </figure>
+              </div>
             </div>
             <div className="mt-12 grid gap-8 sm:grid-cols-2">
               <ImagePlaceholder ratio="4 / 3" caption="Live tawa station, flame and steam" />
@@ -207,6 +216,15 @@ export default function StyleguidePage() {
                 <p className="font-display text-h3">Choose any three</p>
               </div>
             </div>
+          </Block>
+
+          {/* Word ornament */}
+          <Block title="Word ornament">
+            <p className="mb-8 max-w-(--container-prose) text-(--fg-muted)">
+              Taste, tradition and service in Urdu, Punjabi, Hindi, Bengali, Pashto, Sindhi, Tamil and Sinhala.
+              Decorative only; screen readers hear the English once.
+            </p>
+            <WordOrnament className="text-lg" />
           </Block>
 
           {/* Motion */}
