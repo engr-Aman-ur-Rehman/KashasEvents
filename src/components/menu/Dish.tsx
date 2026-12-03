@@ -8,7 +8,7 @@ import { DietMark } from "@/components/ui/DietMark";
 import { CapsuleCard } from "@/components/ui/PlateFrame";
 import { SpecialBadge } from "@/components/ui/SpecialBadge";
 
-function Tick({ on }: { on: boolean }) {
+export function Tick({ on }: { on: boolean }) {
   return (
     <span
       aria-hidden="true"

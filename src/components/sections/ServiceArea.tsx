@@ -272,7 +272,7 @@ function Locator() {
   );
 }
 
-function AreaMap() {
+export function AreaMap() {
   return (
     <svg
       viewBox={`0 0 ${W} ${H}`}
@@ -347,8 +347,8 @@ export function ServiceArea() {
             Anywhere in England and <em className="text-(--accent-text)">Wales</em>.
           </h2>
           <p className="mt-5 max-w-md text-(--fg-muted)">
-            Our kitchens are in Romford and Croydon, where London meets Essex. From there our team travels with the food
-            to marquees, homes, halls and offices across {site.areaServed.join(" and ")}.
+            Our kitchens are in Romford, in east London, and Croydon, in south London. From there our team travels with
+            the food to marquees, homes, halls and offices across {site.areaServed.join(" and ")}.
           </p>
           <ul className="mt-8 space-y-4 border-t border-(--line) pt-6">
             {site.offices.map((o) => (

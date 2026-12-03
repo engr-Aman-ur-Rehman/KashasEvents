@@ -3,50 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { photos, type Photo } from "@/lib/images";
+import { occasions } from "@/lib/occasions";
 import { cn } from "@/lib/cn";
 import { TbcText } from "@/components/ui/TbcText";
-
-interface Occasion {
-  id: string;
-  name: string;
-  /** docs/CONTENT.md §5, Occasions. null → not confirmed yet. */
-  detail: string | null;
-  photo: Photo;
-}
-
-const occasions: Occasion[] = [
-  {
-    id: "weddings",
-    name: "Weddings",
-    detail: "Nikkah, Mehndi, Barat, Walima, Hindu, Sikh and multicultural receptions.",
-    photo: photos.lambLegPilauA,
-  },
-  {
-    id: "cultural-nights",
-    name: "Cultural nights",
-    detail: "Mehndi, Dholki, Jago and Sangeet: chaat stations, live tawa and late-night chai.",
-    photo: photos.buffetSaladsChaat,
-  },
-  {
-    id: "private",
-    name: "Private celebrations",
-    detail: "Engagements, Aqiqah, birthdays, anniversaries and baby showers.",
-    photo: photos.canapeSamosaTray,
-  },
-  {
-    id: "corporate",
-    name: "Corporate",
-    detail: "Office lunches, Eid and Diwali staff parties, gala dinners and award evenings.",
-    photo: photos.startersPlatters,
-  },
-  {
-    id: "community",
-    name: "Community gatherings",
-    detail: null, // TODO(client): confirm the list of community & religious gatherings
-    photo: photos.russianSalad,
-  },
-];
 
 /**
  * Occasions as tabs: hover (pointer) or tap/arrow keys (everyone) picks an

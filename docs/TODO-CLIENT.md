@@ -63,3 +63,15 @@ Claude Code adds to this list whenever it uses a placeholder. Get these answered
 - [x] Travel area: anywhere in England and Wales (Dec 2026)
 - [ ] Travel charges outside London and Essex, if any (not shown on the site)
 - [ ] Hero line and page titles still say "London and Essex" (your core market, and good for local search). Keep, or change to England and Wales?
+
+## Live stations, Occasions and About pages (Step 7, Dec 2026)
+- [ ] /live-stations: a second sensory line per station and "Great for" suggestions (e.g. Taka Tak: "Great for: Mehndi nights / Sangeet / Barat"), in `src/lib/stations.ts`. Suggestions, not claims; please check they match how families book each station
+- [ ] /occasions: page copy written from your occasions list (wedding paragraph naming Mehndi, Nikkah, Barat and Walima; one paragraph per occasion), in `src/lib/occasions.ts`
+- [ ] /occasions: the "wedding programme" band (Mehndi, Nikkah, Barat, Walima, one line each). Add Dholki, Mayun, Jago or others if you'd like them shown
+- [ ] /occasions: "Ideas from our menu", six dishes per occasion. We avoided "Popular on the menu" because we don't know what is most ordered; tell us your real favourites per occasion and we can call them that
+- [ ] Community and religious gatherings: which ones you cater for (shown as [TBC] on /occasions and the home page)
+- [ ] Wake receptions: do you offer this? (docs/CONTENT.md lists it as unconfirmed; not on the site)
+- [ ] Photos from real events of each type (weddings, mehndi nights, private, corporate, community); food photos stand in for now
+- [ ] /about: the family story, three short paragraphs (how the family began in hospitality; opening Kashas Royal, Imperial House and Kashas Suite; why Kashas Events). Shown as [TBC] prompts until you send it
+- [ ] /about: a family photo (past and present) and a team photo (chefs and servers in uniform). Placeholders for now
+- [ ] Founders' names and years, if you'd like them mentioned (we won't guess)
