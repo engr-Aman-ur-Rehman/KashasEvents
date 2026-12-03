@@ -44,7 +44,7 @@ export function SiteHeader() {
       <header
         id={HEADER_ID}
         data-tone="parchment"
-        className="site-header fixed inset-x-0 top-0 z-40 border-b border-(--line) transition-[background-color,border-color,color] duration-(--duration-base) ease-(--ease-saffron)"
+        className="site-header fixed print:hidden inset-x-0 top-0 z-40 border-b border-(--line) transition-[background-color,border-color,color] duration-(--duration-base) ease-(--ease-saffron)"
       >
         <div className="container-site flex h-(--header-h) items-center">
           <Link href="/" aria-label="Kashas Events, home" className="shrink-0">

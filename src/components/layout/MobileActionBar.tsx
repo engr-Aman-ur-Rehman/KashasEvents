@@ -42,7 +42,7 @@ export function MobileActionBar() {
     <nav
       aria-label="Contact"
       data-tone="ink"
-      className="fixed inset-x-0 bottom-0 z-40 border-t border-(--line) pb-[env(safe-area-inset-bottom)] md:hidden"
+      className="fixed inset-x-0 bottom-0 z-40 print:hidden border-t border-(--line) pb-[env(safe-area-inset-bottom)] md:hidden"
     >
       <ul className="grid h-(--action-bar-h) grid-cols-3 divide-x divide-(--line)">
         <li>

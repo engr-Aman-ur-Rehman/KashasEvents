@@ -319,6 +319,37 @@
     }
   }
 
+  /* Menu Builder drawer: slides up from the bottom; overlay fades. Static with reduced motion. */
+  @keyframes drawer-up {
+    from {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes drawer-down {
+    to {
+      transform: translateY(100%);
+    }
+  }
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .drawer[data-state="open"] {
+      animation: drawer-up 380ms var(--ease-saffron);
+    }
+    .drawer[data-state="closed"] {
+      animation: drawer-down 220ms ease-in forwards;
+    }
+    .drawer-overlay[data-state="open"] {
+      animation: fade-in 300ms ease;
+    }
+    .drawer-overlay[data-state="closed"] {
+      animation: menu-fade-out 220ms ease-in forwards;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -394,5 +425,38 @@
   &:hover {
     text-decoration-color: var(--accent);
     text-decoration-thickness: 2px;
+  }
+}
+
+/* ── Page-specific, unlayered so they beat utilities ─────────────────────── */
+
+/* /menu: the fixed "Your menu" bar sits above the action bar (phones) or at
+   the bottom (tablets); the footer makes room for it. */
+@media (width < 48rem) {
+  body:has([data-shortlist-bar]) footer {
+    padding-bottom: calc(var(--action-bar-h) + 3.5rem + env(safe-area-inset-bottom));
+  }
+}
+@media (48rem <= width < 64rem) {
+  body:has([data-shortlist-bar]) footer {
+    padding-bottom: 3.5rem;
+  }
+}
+
+/* Print: only what a page chooses to print (e.g. the menu card), on white. */
+@media print {
+  @page {
+    margin: 16mm 18mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+  }
+  #main {
+    padding-top: 0 !important;
+  }
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
   }
 }

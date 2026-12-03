@@ -26,7 +26,7 @@ export function SiteFooter() {
   return (
     <footer
       data-tone="ink"
-      className="scallop-top relative isolate overflow-hidden pb-[calc(var(--action-bar-h)+env(safe-area-inset-bottom))] md:pb-0"
+      className="scallop-top relative print:hidden isolate overflow-hidden pb-[calc(var(--action-bar-h)+env(safe-area-inset-bottom))] md:pb-0"
     >
       {/* Every page ends on the doily's edge: scallops, then a dotted ring */}
       <span aria-hidden="true" className="absolute inset-x-0 top-[22px] border-t-2 border-dotted border-gold/45" />
