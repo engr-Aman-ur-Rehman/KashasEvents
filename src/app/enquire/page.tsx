@@ -1,4 +1,7 @@
 import type { Metadata } from "next";
+import { faqGraph } from "@/lib/jsonld";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { Suspense } from "react";
 import { site } from "@/data/site";
 import { ContactList } from "@/components/layout/ContactList";
@@ -7,11 +10,14 @@ import { FaqAccordion } from "@/components/enquiry/FaqAccordion";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 
-export const metadata: Metadata = {
-  title: "Enquire",
-  description:
-    "Tell us about your wedding, mehndi or event: the date, guest numbers, venue and the food you love. We'll come back to you with a tasting and a tailored quote.",
-};
+export function generateMetadata(): Metadata {
+  return pageMetadata({
+    title: "Enquire",
+    description:
+      "Tell us about your wedding, mehndi or event: the date, guest numbers, venue and the food you love. We'll arrange a tasting and send you a tailored quote.",
+    path: "/enquire",
+  });
+}
 
 function Aside({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -25,6 +31,7 @@ function Aside({ title, children }: { title: string; children: React.ReactNode }
 export default function EnquirePage() {
   return (
     <main id="main" tabIndex={-1} data-page="enquire" className="overflow-x-clip">
+      <JsonLd data={faqGraph()} />
       <Section tone="parchment" padded={false} className="pt-10 pb-8 md:pt-16 md:pb-12">
         <div className="container-site">
           <h1 className="max-w-3xl text-h1">

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { numberWord } from "@/lib/menu-selection";
 import { liveStations, mediaFor, stationAnchor, stationCopy } from "@/lib/stations";
 import { videos } from "@/lib/images";
@@ -11,11 +12,14 @@ import { DishThali, DoilyThali } from "@/components/ui/PlateFrame";
 import { Section } from "@/components/ui/Section";
 import { PhotoCredit, StationFill } from "@/components/ui/StationMedia";
 
-export const metadata: Metadata = {
-  title: "Live stations",
-  description:
-    "Live cooking stations for weddings, mehndis and events: lamb and chicken champ, tawa chicken, taka tak, live BBQ, halwa puri, jalebi, gol gappe and pani puri, cooked in front of your guests.",
-};
+export function generateMetadata(): Metadata {
+  return pageMetadata({
+    title: "Live stations",
+    description:
+      "Live tawa, champ, BBQ, jalebi and gol gappe stations for weddings, mehndis and events, cooked in front of your guests by our own chefs, from kitchens in Romford and Croydon.",
+    path: "/live-stations",
+  });
+}
 
 function Lozenge() {
   return <span aria-hidden="true" className="inline-block size-1.5 shrink-0 rotate-45 bg-gold" />;

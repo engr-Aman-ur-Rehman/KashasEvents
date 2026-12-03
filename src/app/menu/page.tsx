@@ -1,16 +1,20 @@
 import { statSync } from "node:fs";
 import { join } from "node:path";
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { DietMark } from "@/components/ui/DietMark";
 import { Icon } from "@/components/ui/Icon";
 import { Section } from "@/components/ui/Section";
 import { MenuBuilder } from "@/components/menu/MenuBuilder";
 
-export const metadata: Metadata = {
-  title: "Build your menu",
-  description:
-    "Build your wedding or event catering menu course by course: starters, mains, live stations, desserts and chai. Vegetarian and non-vegetarian options, with indicative supplements.",
-};
+export function generateMetadata(): Metadata {
+  return pageMetadata({
+    title: "Build your menu",
+    description:
+      "Build your Asian wedding or event catering menu course by course: chaat, kebabs, karahi, biryani, live stations, desserts and chai, with vegetarian options in every course.",
+    path: "/menu",
+  });
+}
 
 const PDF = "/downloads/kashas-menu.pdf";
 

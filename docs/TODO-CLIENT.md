@@ -84,3 +84,9 @@ Claude Code adds to this list whenever it uses a placeholder. Get these answered
 - [ ] Privacy notice (/privacy): company name, address and how enquiry data is kept. The consent box links to it
 - [ ] Instagram handle for Kashas Events (still [TBC] in the footer)
 
+## SEO, sharing and privacy (Step 9, Dec 2026)
+- [ ] /privacy: legal company name and number, registered office, ICO registration number, retention period, and the transfer safeguards with Resend and Vercel. Please have the notice reviewed before launch
+- [ ] Search: once live, add the site to Google Search Console and submit https://kashasevents.com/sitemap.xml
+- [ ] Google Business Profiles for the Romford and Croydon kitchens (the structured data on the site matches these addresses)
+- [ ] Kashas Events social profiles (Instagram etc.), to add to the structured data and footer
+

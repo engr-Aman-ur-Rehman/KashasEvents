@@ -1,6 +1,9 @@
 import type { Metadata, Viewport } from "next";
 import { bodoni, hanken } from "./fonts";
 import { site } from "@/data/site";
+import { OG_IMAGE } from "@/lib/seo";
+import { organisationGraph } from "@/lib/jsonld";
+import { JsonLd } from "@/components/seo/JsonLd";
 import { MobileActionBar } from "@/components/layout/MobileActionBar";
 import { SiteFooter } from "@/components/layout/SiteFooter";
 import { SiteHeader } from "@/components/layout/SiteHeader";
@@ -13,6 +16,11 @@ export const metadata: Metadata = {
     template: "%s | Kashas Events, Asian Wedding & Event Caterers, London & Essex",
   },
   description: site.description,
+  applicationName: site.name,
+  // fallback for routes without their own (e.g. not-found); pages set theirs via pageMetadata()
+  openGraph: { type: "website", locale: "en_GB", siteName: site.name, images: [OG_IMAGE] },
+  twitter: { card: "summary_large_image", images: [OG_IMAGE.url] },
+  formatDetection: { telephone: false },
 };
 
 export const viewport: Viewport = {
@@ -31,6 +39,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         >
           Skip to content
         </a>
+        <JsonLd data={organisationGraph()} />
         <SiteHeader />
         {/* Every page renders <main id="main" tabIndex={-1}>; add data-hero="dark" when it opens on a dark hero. */}
         <div className="flex-1">{children}</div>

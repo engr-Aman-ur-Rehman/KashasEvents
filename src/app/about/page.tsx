@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { site } from "@/data/site";
 import { AreaMap } from "@/components/sections/ServiceArea";
 import { FamilyOfVenues, HygieneBlock } from "@/components/sections/TrustBlocks";
@@ -8,11 +9,14 @@ import { ImagePlaceholder } from "@/components/ui/ImagePlaceholder";
 import { Section } from "@/components/ui/Section";
 import { TbcText } from "@/components/ui/TbcText";
 
-export const metadata: Metadata = {
-  title: "About us",
-  description:
-    "Kashas Events is the outdoor and event catering arm of the family behind Kashas Royal, Imperial House Banqueting and Kashas Suite Croydon, with kitchens in Romford and Croydon.",
-};
+export function generateMetadata(): Metadata {
+  return pageMetadata({
+    title: "About us",
+    description:
+      "Kashas Events is the outdoor and event catering arm of the family behind Kashas Royal, Imperial House Banqueting and Kashas Suite Croydon, with kitchens in Romford and Croydon.",
+    path: "/about",
+  });
+}
 
 /**
  * The family story is the client's to tell. Until it arrives, each paragraph

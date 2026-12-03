@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Image from "next/image";
 import { site } from "@/data/site";
 import { occasions } from "@/lib/occasions";
@@ -8,11 +9,14 @@ import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/ui/Section";
 import { TbcText } from "@/components/ui/TbcText";
 
-export const metadata: Metadata = {
-  title: "Occasions",
-  description:
-    "Catering for Nikkah, Mehndi, Barat and Walima, Hindu, Sikh and multicultural weddings, cultural nights, private celebrations, corporate events and community gatherings.",
-};
+export function generateMetadata(): Metadata {
+  return pageMetadata({
+    title: "Occasions",
+    description:
+      "Asian wedding caterers for Nikkah, Mehndi, Barat and Walima, Hindu, Sikh and multicultural receptions, mehndi nights, private celebrations and corporate events.",
+    path: "/occasions",
+  });
+}
 
 /** The wedding as a programme: the order of events on a printed invitation. Cultural description, not claims. */
 const programme = [
