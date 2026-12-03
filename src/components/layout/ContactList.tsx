@@ -53,18 +53,21 @@ const rows = (withSocial: boolean): Row[] => [
  */
 export function ContactList({ social = false, className }: { social?: boolean; className?: string }) {
   return (
-    <ul className={cn("space-y-3", className)}>
+    <ul className={cn("space-y-4", className)}>
       {rows(social).map((r) => (
-        <li key={r.label} className="flex items-center gap-3.5">
-          <Icon name={r.icon} className="shrink-0 text-(--accent-text)" />
-          <span className="w-[5.5rem] shrink-0 text-small text-(--fg-muted)">{r.label}</span>
-          {r.href ? (
-            <a href={r.href} className="link-gold min-w-0 break-words">
-              {r.value}
-            </a>
-          ) : (
-            <TbcText note={r.tbc} />
-          )}
+        <li key={r.label} className="flex items-start gap-3.5">
+          <Icon name={r.icon} className="mt-0.5 shrink-0 text-(--accent-text)" />
+          {/* label above value, so long values (an email address) keep the full width */}
+          <span className="flex min-w-0 flex-col">
+            <span className="text-[0.75rem] text-(--fg-muted)">{r.label}</span>
+            {r.href ? (
+              <a href={r.href} className="link-gold self-start [overflow-wrap:anywhere]">
+                {r.value}
+              </a>
+            ) : (
+              <TbcText note={r.tbc} className="self-start" />
+            )}
+          </span>
         </li>
       ))}
     </ul>

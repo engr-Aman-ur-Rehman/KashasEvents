@@ -182,12 +182,7 @@ export const menu: Course[] = [
         "Taka Tak",
         "Live BBQ",
       ]),
-      ...make("live-stations", "veg", "onRequest", [
-        "Halwa Puri Chane",
-        "Jalebi",
-        "Gol Gappe",
-        "Pani Puri",
-      ]),
+      ...make("live-stations", "veg", "onRequest", ["Halwa Puri Chane", "Jalebi", "Gol Gappe", "Pani Puri"]),
     ],
   },
   {

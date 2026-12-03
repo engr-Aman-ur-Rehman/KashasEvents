@@ -10,7 +10,10 @@ const confirmed = (value: string) => value.trim() !== "" && !value.includes("TBC
 
 const { phone, whatsapp, email } = site.contact;
 
-export const phoneHref: string | null = confirmed(phone) ? `tel:${phone.replace(/[^\d+]/g, "")}` : null;
+/** tel: link in international form, so it also works from abroad: "07931 813422" → "tel:+447931813422". */
+export const phoneHref: string | null = confirmed(phone)
+  ? `tel:${phone.replace(/[^\d+]/g, "").replace(/^0/, "+44")}`
+  : null;
 
 export const emailHref: string | null = confirmed(email) ? `mailto:${email}` : null;
 

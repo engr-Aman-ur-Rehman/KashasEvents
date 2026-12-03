@@ -36,9 +36,10 @@ export const site = {
   areaServed: ["England", "Wales"],
   homeArea: ["London", "Essex"],
   contact: {
-    phone: "[TBC]", // TODO(client)
-    whatsapp: "[TBC]", // TODO(client) — international format, e.g. 447XXXXXXXXX
-    email: "[TBC]", // TODO(client)
+    // Client, Dec 2026. Calls and WhatsApp on the same mobile.
+    phone: "07931 813422",
+    whatsapp: "447931813422", // international format for wa.me
+    email: "contact@kashasroyal.com",
   },
   offices: [
     {

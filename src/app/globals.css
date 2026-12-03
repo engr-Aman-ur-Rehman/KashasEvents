@@ -350,6 +350,32 @@
     }
   }
 
+  /* FAQ accordion: open and close by height (Radix measures it). Instant with reduced motion. */
+  @keyframes faq-open {
+    from {
+      height: 0;
+    }
+    to {
+      height: var(--radix-accordion-content-height);
+    }
+  }
+  @keyframes faq-close {
+    from {
+      height: var(--radix-accordion-content-height);
+    }
+    to {
+      height: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .faq-content[data-state="open"] {
+      animation: faq-open 280ms var(--ease-saffron);
+    }
+    .faq-content[data-state="closed"] {
+      animation: faq-close 200ms ease-in;
+    }
+  }
+
   @media (prefers-reduced-motion: reduce) {
     *,
     *::before,
@@ -441,6 +467,11 @@
   body:has([data-shortlist-bar]) footer {
     padding-bottom: 3.5rem;
   }
+}
+
+/* /enquire: the page is the invitation, so the footer's own invitation band steps aside. */
+body:has([data-page="enquire"]) footer section[aria-labelledby="footer-invitation"] {
+  display: none;
 }
 
 /* Print: only what a page chooses to print (e.g. the menu card), on white. */

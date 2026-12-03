@@ -23,7 +23,7 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en-GB" className={`${bodoni.variable} ${hanken.variable}`}>
+    <html lang="en-GB" data-scroll-behavior="smooth" className={`${bodoni.variable} ${hanken.variable}`}>
       <body className="flex min-h-dvh flex-col">
         <a
           href="#main"

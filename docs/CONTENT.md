@@ -21,9 +21,9 @@ Use the facts in section 1 freely. Anything marked `[TBC]` must show as a visibl
 
 | Item | Placeholder in code |
 |---|---|
-| Kashas Events phone number | `[TBC] 0XXXX XXXXXX` |
-| WhatsApp number | `[TBC]` |
-| Email | `[TBC] hello@kashasevents.com` |
+| Kashas Events phone number | 07931 813422 (confirmed Dec 2026) |
+| WhatsApp number | 07931 813422 (confirmed Dec 2026) |
+| Email | contact@kashasroyal.com (confirmed Dec 2026) |
 | Kashas Events Instagram/TikTok/Facebook | `[TBC]` |
 | Halal certification wording | `[TBC]` |
 | Minimum guest numbers for outdoor catering | `[TBC]` |

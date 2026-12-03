@@ -75,3 +75,12 @@ Claude Code adds to this list whenever it uses a placeholder. Get these answered
 - [ ] /about: the family story, three short paragraphs (how the family began in hospitality; opening Kashas Royal, Imperial House and Kashas Suite; why Kashas Events). Shown as [TBC] prompts until you send it
 - [ ] /about: a family photo (past and present) and a team photo (chefs and servers in uniform). Placeholders for now
 - [ ] Founders' names and years, if you'd like them mentioned (we won't guess)
+
+## Enquiry form (Step 8, Dec 2026)
+- [x] Phone and WhatsApp: 07931 813422; email: contact@kashasroyal.com
+- [ ] Resend account: an API key, and verify a sending domain (ideally kashasevents.com) so the "from" address can be e.g. enquiries@kashasevents.com. Until then only test emails go out. See `.env.example`
+- [ ] Which inbox should receive enquiries? (`ENQUIRY_TO_EMAIL`; defaults in `.env.example` to contact@kashasroyal.com)
+- [ ] Response time promise on the thank-you screen ("within 24 hours"): shown as [TBC]
+- [ ] Privacy notice (/privacy): company name, address and how enquiry data is kept. The consent box links to it
+- [ ] Instagram handle for Kashas Events (still [TBC] in the footer)
+
