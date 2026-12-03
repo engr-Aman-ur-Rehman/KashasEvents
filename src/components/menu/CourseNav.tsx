@@ -69,7 +69,7 @@ export function CourseNav({
             onClick={() => onSelect(c.id)}
             onKeyDown={(e) => onKey(e, i)}
             className={cn(
-              "flex shrink-0 items-center gap-2 whitespace-nowrap transition-colors duration-(--duration-quick)",
+              "flex shrink-0 items-center gap-2 whitespace-nowrap transition-colors duration-(--duration-quick) active:opacity-70 lg:focus-visible:-outline-offset-2",
               // phones: chips
               "min-h-10 rounded-btn border px-3.5 text-small font-medium",
               on ? "border-ink bg-ink text-parchment" : "border-(--line) text-(--fg) hover:border-(--accent)",

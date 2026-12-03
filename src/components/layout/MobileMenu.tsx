@@ -28,7 +28,7 @@ export function MobileMenu() {
       {/* Labelled "navigation", not "menu": on a caterer's site Menu means food. */}
       <Dialog.Trigger
         aria-label="Open navigation"
-        className="-mr-2.5 inline-flex size-11 items-center justify-center rounded-btn text-(--fg) lg:hidden"
+        className="-mr-2.5 inline-flex size-11 items-center justify-center rounded-btn text-(--fg) transition-colors hover:text-(--accent-text) active:opacity-70 lg:hidden"
       >
         <Icon name="menu" width={26} height={26} />
       </Dialog.Trigger>
@@ -49,7 +49,7 @@ export function MobileMenu() {
             <Link href="/" onClick={close} aria-label="Kashas Events, home">
               <Wordmark size="sm" />
             </Link>
-            <Dialog.Close className="-mr-2 inline-flex min-h-11 items-center gap-2 rounded-btn px-2 text-small font-medium">
+            <Dialog.Close className="-mr-2 inline-flex min-h-11 items-center gap-2 rounded-btn px-2 text-small font-medium transition-colors hover:text-(--accent-text) active:opacity-70">
               Close
               <Icon name="close" width={22} height={22} />
             </Dialog.Close>

@@ -28,7 +28,7 @@ const programme = [
 
 function Programme() {
   return (
-    <Section tone="ink" aria-labelledby="programme-title" padded={false} className="py-16 md:py-24">
+    <Section tone="ink" aria-labelledby="programme-title" padded={false} className="py-section-sm">
       <div className="container-site">
         <div className="text-center">
           <p className="eyebrow">The wedding, in four gatherings</p>
@@ -66,7 +66,7 @@ function Programme() {
 export default function OccasionsPage() {
   return (
     <main id="main" tabIndex={-1} className="overflow-x-clip">
-      <Section tone="parchment" padded={false} className="pt-12 pb-12 md:pt-20 md:pb-16">
+      <Section tone="parchment" padded={false} className="pt-page pb-page-end">
         <div className="container-site">
           <h1 className="max-w-4xl text-h1">
             Weddings, mehndis and every gathering in <em className="text-(--accent-text)">between</em>.
@@ -103,7 +103,7 @@ export default function OccasionsPage() {
             tone={i % 2 ? "cream" : "parchment"}
             aria-labelledby={`${o.id}-title`}
             padded={false}
-            className="py-[clamp(3.5rem,2rem+5vw,7rem)]"
+            className="py-section-sm"
           >
             <div className="container-site grid items-start gap-y-10 md:grid-cols-[minmax(0,0.85fr)_minmax(0,1.15fr)] md:gap-x-14 lg:gap-x-20">
               {/* sticky outer, positioned inner: next/image fill needs a relative parent */}

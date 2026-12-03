@@ -24,7 +24,7 @@ export function Hero() {
       tone="ink"
       padded={false}
       aria-labelledby="hero-title"
-      className="z-10 pt-[calc(var(--header-h)+2.5rem)] md:pt-[calc(var(--header-h)+4.5rem)]"
+      className="z-10 pt-[calc(var(--header-h)+var(--spacing-page))]"
     >
       {SHOW_HERO_ORNAMENT ? (
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">

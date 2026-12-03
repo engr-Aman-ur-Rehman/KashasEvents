@@ -33,17 +33,17 @@ export function SiteFooter() {
       {/* Invitation */}
       <section
         aria-labelledby="footer-invitation"
-        className="container-site grid items-center gap-y-12 pt-section pb-16 md:grid-cols-[1fr_minmax(0,0.85fr)] md:gap-x-12 md:pb-section"
+        className="container-site grid items-center gap-y-8 pt-section pb-12 md:grid-cols-[1fr_minmax(0,0.85fr)] md:gap-x-12 md:gap-y-12 md:pb-section"
       >
         <div className="max-w-2xl">
           <h2 id="footer-invitation" className="text-h1">
             Tell us about your <em className="text-saffron">celebration</em>.
           </h2>
-          <p className="mt-6 max-w-(--container-prose) text-lede text-(--fg-muted)">
+          <p className="mt-5 max-w-(--container-prose) text-(--fg-muted) sm:mt-6 sm:text-lede">
             The date, your guests, the venue and the food you love. We&rsquo;ll shape the menu with you at a private
             tasting, then send a tailored quote.
           </p>
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="mt-8 flex flex-wrap gap-3 sm:mt-10 sm:gap-4">
             <Button href="/enquire">Get a tailored quote</Button>
             {whatsapp ? (
               <Button href={whatsapp} variant="secondary" icon={<Icon name="whatsapp" width={18} height={18} />}>
@@ -58,8 +58,8 @@ export function SiteFooter() {
           </div>
         </div>
 
-        {/* The thali runs off the right edge, as if set down at the end of the table. */}
-        <div className="-mr-[22%] ml-auto w-[88%] max-w-[36rem] sm:w-[70%] md:-mr-[18%] md:w-[118%]">
+        {/* The thali runs off the right edge, as if set down at the end of the table. Smaller on phones. */}
+        <div className="-mr-[12%] ml-auto w-[54%] max-w-[36rem] sm:-mr-[22%] sm:w-[70%] md:-mr-[18%] md:w-[118%]">
           <DoilyThali>
             <Image
               src={spread.src}
@@ -75,19 +75,20 @@ export function SiteFooter() {
 
       {/* Details */}
       <div className="container-site">
-        <div className="grid gap-x-10 gap-y-12 border-t border-(--line) py-14 sm:grid-cols-2 lg:grid-cols-[1.2fr_1fr_1.15fr_1fr] lg:py-16">
-          <div>
+        {/* Phones: two columns where content allows (addresses, venues), tighter spacing */}
+        <div className="grid grid-cols-2 gap-x-6 gap-y-9 border-t border-(--line) py-10 sm:gap-x-10 sm:gap-y-12 sm:py-14 lg:grid-cols-[1.2fr_1fr_1.15fr_1fr] lg:py-16">
+          <div className="col-span-2 sm:col-span-1">
             <Link href="/" aria-label="Kashas Events, home" className="inline-flex">
               <Wordmark size="md" />
             </Link>
-            <p className="mt-6 max-w-xs font-display text-lede leading-snug font-normal text-(--fg-muted) italic">
+            <p className="mt-5 max-w-xs font-display leading-snug font-normal text-(--fg-muted) italic sm:mt-6 sm:text-lede">
               {taglines.brand}
             </p>
           </div>
 
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <ColumnHeading>Kitchens &amp; offices</ColumnHeading>
-            <ul className="mt-5 space-y-6">
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-6 sm:grid-cols-1">
               {site.offices.map((o) => (
                 <li key={o.id}>
                   <address className="not-italic">
@@ -99,27 +100,34 @@ export function SiteFooter() {
                     className="link-gold mt-1.5 inline-flex min-h-10 items-center gap-1.5 text-small text-(--accent-text)"
                   >
                     <Icon name="pin" width={16} height={16} />
-                    Open in Google Maps
+                    <span className="sm:hidden">Google Maps</span>
+                    <span className="hidden sm:inline">Open in Google Maps</span>
                   </a>
                 </li>
               ))}
             </ul>
           </div>
 
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <ColumnHeading>Talk to us</ColumnHeading>
             <ContactList social className="mt-5" />
           </div>
 
-          <div>
+          <div className="col-span-2 sm:col-span-1">
             <ColumnHeading>Our family of venues</ColumnHeading>
-            <ul className="mt-5 space-y-4">
+            <ul className="mt-5 grid grid-cols-2 gap-x-6 gap-y-4 sm:grid-cols-1">
               {site.family.map((v) => (
                 <li key={v.name}>
                   <a href={v.url} className="inline-flex flex-col">
-                    <span className="link-gold inline-flex items-center gap-1.5">
+                    {/* inline, so the icon stays with the last word when a name wraps */}
+                    <span className="link-gold">
                       {v.name}
-                      <Icon name="external" width={15} height={15} className="text-(--accent-text)" />
+                      <Icon
+                        name="external"
+                        width={15}
+                        height={15}
+                        className="ml-1.5 inline-block align-[-2px] text-(--accent-text)"
+                      />
                     </span>
                     <span className="text-small text-(--fg-muted)">{v.area}</span>
                   </a>
@@ -130,7 +138,7 @@ export function SiteFooter() {
         </div>
 
         {/* Hygiene · legal */}
-        <div className="flex flex-col gap-8 border-t border-(--line) py-10 md:flex-row md:items-center md:justify-between">
+        <div className="flex flex-col gap-6 border-t border-(--line) py-8 md:flex-row md:items-center md:justify-between md:gap-8 md:py-10">
           <p className="flex items-center gap-4">
             <span
               aria-hidden="true"

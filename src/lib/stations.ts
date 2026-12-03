@@ -99,3 +99,42 @@ export function liveStations(): MenuItem[] {
 
 /** Anchor id for a station on /live-stations, e.g. "lamb-champ". */
 export const stationAnchor = (s: MenuItem) => s.id.replace(/^live-stations-/, "");
+
+/**
+ * The stations grouped by how they're cooked, for /live-stations. Editorial
+ * grouping, not a claim. The first station in each group is featured.
+ * Stations in menu.ts that aren't listed here land in "More live stations".
+ */
+export const stationGroups: { id: string; title: string; line: string; names: string[] }[] = [
+  {
+    id: "grill",
+    title: "From the grill",
+    line: "Charcoal, smoke and the first plate off the fire.",
+    names: ["Live BBQ", "Lamb Champ", "Chicken Champ"],
+  },
+  {
+    id: "tawa",
+    title: "On the tawa",
+    line: "The great iron griddle, and the rhythm of the blades.",
+    names: ["Taka Tak", "Tawa Chicken", "Tawa Keema"],
+  },
+  {
+    id: "chaat",
+    title: "Chaat, puris and sweets",
+    line: "Crisp, tangy, sticky and sweet, made one plate at a time.",
+    names: ["Gol Gappe", "Pani Puri", "Halwa Puri Chane", "Jalebi"],
+  },
+];
+
+export function groupedStations(): { id: string; title: string; line: string; stations: MenuItem[] }[] {
+  const all = menu.find((c) => c.id === "live-stations")!.items;
+  const byName = new Map(all.map((s) => [s.name, s]));
+  const groups = stationGroups.map((g) => ({
+    ...g,
+    stations: g.names.map((n) => byName.get(n)).filter((s): s is MenuItem => Boolean(s)),
+  }));
+  const placed = new Set(stationGroups.flatMap((g) => g.names));
+  const rest = all.filter((s) => !placed.has(s.name));
+  if (rest.length) groups.push({ id: "more", title: "More live stations", line: "", names: [], stations: rest });
+  return groups.filter((g) => g.stations.length);
+}

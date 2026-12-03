@@ -19,7 +19,16 @@ function Announcer({ text }: { text: string }) {
  * "Add to my menu" for one dish, on the same saved shortlist as /menu.
  * Once added, a link to the menu shows the running count.
  */
-export function AddToMenuButton({ item, className }: { item: MenuItem; className?: string }) {
+export function AddToMenuButton({
+  item,
+  size = "md",
+  className,
+}: {
+  item: MenuItem;
+  /** "sm" for the compact station rows. */
+  size?: "md" | "sm";
+  className?: string;
+}) {
   const { selection, toggle, announcement } = useMenuSelection();
   const on = selection.includes(item.id);
   return (
@@ -29,7 +38,8 @@ export function AddToMenuButton({ item, className }: { item: MenuItem; className
         aria-pressed={on}
         onClick={() => toggle(item.id)}
         className={cn(
-          "inline-flex min-h-12 items-center gap-2.5 rounded-btn px-5 text-[0.8125rem] font-semibold tracking-[0.12em] uppercase transition-colors duration-(--duration-quick)",
+          "inline-flex items-center gap-2.5 rounded-btn font-semibold tracking-[0.12em] uppercase transition-colors duration-(--duration-quick) active:opacity-80",
+          size === "sm" ? "min-h-10 px-3.5 text-[0.75rem]" : "min-h-12 px-5 text-[0.8125rem]",
           on
             ? "bg-gold-deep text-parchment"
             : "border border-(--accent) text-(--fg) hover:bg-[color-mix(in_oklab,var(--accent)_14%,transparent)]",

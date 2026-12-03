@@ -42,7 +42,7 @@ export default function AboutPage() {
   return (
     <main id="main" tabIndex={-1} className="overflow-x-clip">
       {/* Intro */}
-      <Section tone="parchment" padded={false} className="pt-12 pb-14 md:pt-20 md:pb-20">
+      <Section tone="parchment" padded={false} className="pt-page pb-page-end">
         <div className="container-site grid gap-y-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,0.9fr)] lg:items-end lg:gap-x-16">
           <h1 className="text-h1">
             Our family, our kitchens, our <em className="text-(--accent-text)">team</em>.
@@ -131,7 +131,7 @@ export default function AboutPage() {
       </Section>
 
       {/* The team */}
-      <Section tone="cream" aria-labelledby="team-title" padded={false} className="py-[clamp(4rem,2.5rem+5vw,7.5rem)]">
+      <Section tone="cream" aria-labelledby="team-title" padded={false} className="py-section-sm">
         <div className="container-site">
           <div>
             <h2 id="team-title" className="text-h2">

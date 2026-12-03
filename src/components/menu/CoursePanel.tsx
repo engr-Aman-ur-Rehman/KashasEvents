@@ -76,9 +76,7 @@ export function CoursePanel({
             {usage ? <RuleMeter used={usage.used} limit={usage.limit} /> : null}
             {course.offer ? (
               <p className="inline-flex flex-wrap items-center gap-x-2 rounded-btn bg-ink px-3 py-1.5 text-small text-parchment">
-                <span className="text-saffron" aria-hidden="true">
-                  ✦
-                </span>
+                <span aria-hidden="true" className="inline-block size-1.5 rotate-45 bg-saffron" />
                 {course.offer} <TbcText note="Whether the £5 offer is per guest" className="text-saffron" />
               </p>
             ) : null}

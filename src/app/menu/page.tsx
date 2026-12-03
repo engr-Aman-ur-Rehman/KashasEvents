@@ -32,7 +32,7 @@ export default function MenuPage() {
   const size = pdfSize();
   return (
     <main id="main" tabIndex={-1}>
-      <Section tone="parchment" padded={false} className="pt-9 pb-8 md:pt-16 md:pb-12 print:hidden">
+      <Section tone="parchment" padded={false} className="pt-page pb-page-end print:hidden">
         <div className="container-site grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end lg:gap-16">
           <div>
             <h1 className="max-w-3xl text-h1">

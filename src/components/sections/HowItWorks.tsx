@@ -18,7 +18,7 @@ const steps = [
  */
 export function HowItWorks() {
   return (
-    <Section tone="cream" aria-labelledby="how-title" className="py-[clamp(4rem,2.5rem+5vw,7.5rem)]">
+    <Section tone="cream" aria-labelledby="how-title" padded={false} className="py-section-sm">
       <div className="container-site">
         <h2 id="how-title" className="max-w-3xl text-h2">
           From first call to the last cup of <em className="text-(--accent-text)">chai</em>.

@@ -57,7 +57,7 @@ export function Rail({
   };
 
   const btn =
-    "inline-flex size-12 items-center justify-center rounded-btn border border-(--accent) text-(--fg) transition-[background-color,opacity] duration-(--duration-quick) hover:bg-[color-mix(in_oklab,var(--accent)_18%,transparent)] disabled:opacity-30";
+    "inline-flex size-12 items-center justify-center rounded-btn border border-(--accent) text-(--fg) transition-[background-color,opacity] duration-(--duration-quick) hover:bg-[color-mix(in_oklab,var(--accent)_18%,transparent)] active:bg-[color-mix(in_oklab,var(--accent)_32%,transparent)] disabled:opacity-30";
 
   return (
     <div className={className}>

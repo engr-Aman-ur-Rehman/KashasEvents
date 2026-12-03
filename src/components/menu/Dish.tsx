@@ -47,7 +47,7 @@ export function DishLine({
       aria-pressed={selected}
       onClick={onToggle}
       className={cn(
-        "flex min-h-13 w-full items-center gap-3 rounded-img border px-3 py-2.5 text-left transition-[background-color,border-color,opacity] duration-(--duration-quick)",
+        "flex min-h-13 w-full items-center gap-3 rounded-img border px-3 py-2.5 text-left transition-[background-color,border-color,opacity] duration-(--duration-quick) active:bg-cream",
         selected
           ? "border-(--accent) bg-cream"
           : "border-transparent hover:border-(--line) hover:bg-[color-mix(in_oklab,var(--color-cream)_55%,transparent)]",
@@ -101,7 +101,9 @@ export function DishCapsule({
           className={cn(
             "inline-flex min-h-9 items-center gap-2 rounded-btn px-3 text-[0.75rem] whitespace-nowrap font-semibold tracking-[0.06em] transition-colors",
             "after:absolute after:inset-0 after:content-['']",
-            selected ? "bg-gold-deep text-parchment" : "border border-(--accent) text-(--fg)",
+            selected
+              ? "bg-gold-deep text-parchment hover:bg-[color-mix(in_oklab,var(--color-gold-deep)_88%,var(--color-ink))]"
+              : "border border-(--accent) text-(--fg) hover:bg-[color-mix(in_oklab,var(--accent)_16%,transparent)]",
           )}
         >
           <Tick on={selected} />

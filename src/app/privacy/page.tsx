@@ -38,7 +38,7 @@ export default function PrivacyPage() {
   const email = site.contact.email;
   return (
     <main id="main" tabIndex={-1}>
-      <Section tone="parchment" padded={false} className="pt-12 pb-section md:pt-20">
+      <Section tone="parchment" padded={false} className="pt-page pb-section">
         <div className="container-site">
           <div className="mx-auto max-w-(--container-prose)">
             <h1 className="text-h1">Privacy notice</h1>

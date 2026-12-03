@@ -24,7 +24,7 @@ export const occasions: Occasion[] = [
     name: "Weddings",
     detail: "Nikkah, Mehndi, Barat, Walima, Hindu, Sikh and multicultural receptions.",
     intro:
-      "A wedding is never one meal. There's the Mehndi with its music and late nights, the Nikkah, the Barat arriving with the dhol, and the Walima to close it all. We cater each one, and for Hindu, Sikh and multicultural receptions too, so the menu can change from one day to the next while the kitchen and the team stay the same.",
+      "A wedding is never one meal. There's the Mehndi with its music and late nights, the Nikkah, the Barat arriving with the dhol, and the Walima to close it all. We cater each one, and Hindu, Sikh and multicultural receptions too. The menu can change from day to day; the kitchen and the team stay the same.",
     photo: photos.lambLegPilauA,
     ideas: [
       dish("starters", "Kashas Special Lamb Leg"),

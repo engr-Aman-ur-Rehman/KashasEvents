@@ -11,7 +11,7 @@ import { formatPounds, groupByCourse, supplementPerGuest } from "@/lib/menu-sele
  */
 const C = { parchment: "#F6F0E4", cream: "#ECE3D0", ink: "#1A1813", soft: "#5F584A", gold: "#C89B3C", deep: "#7F6120" };
 const SERIF = "Georgia, 'Times New Roman', serif";
-const SANS = "Arial, Helvetica, sans-serif";
+const SANS = "'Segoe UI', 'Helvetica Neue', Helvetica, sans-serif";
 
 const esc = (s: string) =>
   s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");

@@ -10,7 +10,8 @@ import { NavLinks } from "./NavLinks";
 const HEADER_ID = "site-header";
 
 function PhoneLink() {
-  const cls = "inline-flex size-11 items-center justify-center rounded-btn text-(--fg)";
+  const cls =
+    "inline-flex size-11 items-center justify-center rounded-btn text-(--fg) transition-colors hover:text-(--accent-text) active:opacity-70";
   if (!phoneHref) {
     // TODO(client): phone number. Shown disabled until confirmed.
     return (

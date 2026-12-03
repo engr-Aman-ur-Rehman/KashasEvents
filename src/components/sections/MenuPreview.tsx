@@ -55,8 +55,8 @@ export function MenuPreview() {
             Build your menu, course by <em className="text-(--accent-text)">course</em>.
           </h2>
           <p className="mt-5 max-w-md text-(--fg-muted)">
-            Tap the dishes you&rsquo;d like. The builder shows what&rsquo;s included, what carries a supplement and the
-            rules for each course, then sends your shortlist with your enquiry or to WhatsApp.
+            Tap the dishes you&rsquo;d like. We show what&rsquo;s included and what carries a supplement. Then send your
+            shortlist with your enquiry, or share it on WhatsApp.
           </p>
           <div className="mt-8 hidden lg:block">
             <Button href="/menu">Build your menu</Button>

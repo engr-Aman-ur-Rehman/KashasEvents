@@ -32,7 +32,7 @@ export default function EnquirePage() {
   return (
     <main id="main" tabIndex={-1} data-page="enquire" className="overflow-x-clip">
       <JsonLd data={faqGraph()} />
-      <Section tone="parchment" padded={false} className="pt-10 pb-8 md:pt-16 md:pb-12">
+      <Section tone="parchment" padded={false} className="pt-page pb-page-end">
         <div className="container-site">
           <h1 className="max-w-3xl text-h1">
             Tell us about your <em className="text-(--accent-text)">celebration</em>.

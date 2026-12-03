@@ -27,8 +27,8 @@ const variants: Record<Variant, string> = {
   primary:
     "rounded-btn bg-gold text-ink font-semibold uppercase tracking-[0.14em] hover:bg-[color-mix(in_oklab,var(--color-gold)_88%,var(--color-ink))] active:bg-[color-mix(in_oklab,var(--color-gold)_80%,var(--color-ink))]",
   secondary:
-    "rounded-btn border border-(--accent) text-(--fg) font-semibold uppercase tracking-[0.14em] hover:bg-[color-mix(in_oklab,var(--accent)_14%,transparent)]",
-  text: "link-gold text-(--fg) font-medium",
+    "rounded-btn border border-(--accent) text-(--fg) font-semibold uppercase tracking-[0.14em] hover:bg-[color-mix(in_oklab,var(--accent)_14%,transparent)] active:bg-[color-mix(in_oklab,var(--accent)_26%,transparent)]",
+  text: "link-gold text-(--fg) font-medium active:opacity-70",
 };
 
 const sizes: Record<Variant, Record<Size, string>> = {

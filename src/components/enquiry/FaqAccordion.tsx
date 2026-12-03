@@ -11,7 +11,7 @@ export function FaqAccordion() {
       {faqs.map((f, i) => (
         <Accordion.Item key={f.q} value={`faq-${i}`} className="border-b border-(--line)">
           <Accordion.Header>
-            <Accordion.Trigger className="group flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left font-medium">
+            <Accordion.Trigger className="group flex min-h-14 w-full items-center justify-between gap-4 py-3 text-left font-medium transition-colors hover:text-(--accent-text) active:opacity-70">
               {f.q}
               <span
                 aria-hidden="true"
