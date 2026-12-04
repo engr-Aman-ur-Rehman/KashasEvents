@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { faqGraph } from "@/lib/jsonld";
 import { pageMetadata } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/JsonLd";
-import { Suspense } from "react";
 import { site } from "@/data/site";
 import { ContactList } from "@/components/layout/ContactList";
 import { EnquiryForm } from "@/components/enquiry/EnquiryForm";
@@ -46,10 +45,8 @@ export default function EnquirePage() {
       <Section tone="parchment" padded={false} className="pb-section">
         <div className="container-site grid gap-x-12 gap-y-14 lg:grid-cols-[minmax(0,1fr)_21rem] xl:gap-x-16">
           <div className="min-w-0 rounded-card border border-(--line) bg-cream px-5 py-8 sm:px-9 sm:py-10">
-            {/* useSearchParams inside: the form reads ?occasion=, ?dishes= and ?step= */}
-            <Suspense fallback={<p className="text-(--fg-muted)">Loading the form…</p>}>
-              <EnquiryForm />
-            </Suspense>
+            {/* Server-rendered: the form reads ?occasion=, ?dishes= and ?step= after hydration */}
+            <EnquiryForm />
           </div>
 
           <aside aria-label="Other ways to reach us" className="space-y-10">

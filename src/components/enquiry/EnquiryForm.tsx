@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import { useSearchParams } from "next/navigation";
 import { useEffect, useId, useRef, useState, useSyncExternalStore, useTransition, type FormEvent } from "react";
 import { submitEnquiry } from "@/app/enquire/actions";
 import { menu } from "@/data/menu";
@@ -20,6 +19,7 @@ import {
   type FieldErrors,
 } from "@/lib/enquiry-schema";
 import { formatPounds, groupByCourse, sanitize, supplementPerGuest } from "@/lib/menu-selection";
+import { notifySearch, useSearch } from "@/lib/location-search";
 import { shortlistStore } from "@/lib/shortlist-store";
 import { whatsappHref } from "@/lib/contact";
 import { Button } from "@/components/ui/Button";
@@ -69,29 +69,26 @@ const STEP_TITLES: Record<Step, string> = {
   4: "How can we reach you?",
 };
 
-function initialState(occasionParam: string | null): FormState {
-  const pre = occasionParam ? FROM_OCCASION[occasionParam] : undefined;
-  return {
-    occasion: pre?.occasion ?? "",
-    weddingEvents: pre?.weddingEvents ?? [],
-    date: "",
-    dateFlexible: false,
-    guests: "",
-    venueType: "",
-    venue: "",
-    serviceStyles: [],
-    liveStations: "unsure",
-    dietary: "",
-    tasting: false,
-    name: "",
-    phone: "",
-    email: "",
-    contactMethod: "",
-    message: "",
-    consent: false,
-    website: "",
-  };
-}
+const initialState = (): FormState => ({
+  occasion: "",
+  weddingEvents: [],
+  date: "",
+  dateFlexible: false,
+  guests: "",
+  venueType: "",
+  venue: "",
+  serviceStyles: [],
+  liveStations: "unsure",
+  dietary: "",
+  tasting: false,
+  name: "",
+  phone: "",
+  email: "",
+  contactMethod: "",
+  message: "",
+  consent: false,
+  website: "",
+});
 
 const clampStep = (n: number): Step => (n >= 4 ? 4 : n <= 1 ? 1 : (Math.round(n) as Step));
 
@@ -102,9 +99,9 @@ const clampStep = (n: number): Step => (n >= 4 ? 4 : n <= 1 ? 1 : (Math.round(n)
  * Server Action checks everything again.
  */
 export function EnquiryForm() {
-  const params = useSearchParams();
+  const params = useSearch();
   const base = useId();
-  const [data, setData] = useState<FormState>(() => initialState(params.get("occasion")));
+  const [data, setData] = useState<FormState>(initialState);
   const [errors, setErrors] = useState<FieldErrors>({});
   const [reached, setReached] = useState<Step>(1);
   const [announce, setAnnounce] = useState("");
@@ -124,7 +121,11 @@ export function EnquiryForm() {
   );
   const fromUrl = sanitize(menu, params.get("dishes")?.split(",") ?? []);
   const dishes = saved.length ? saved : fromUrl;
-  const payload = { ...data, dishes };
+  // ?occasion= from the Occasions page pre-selects an answer until the guest picks one
+  const pre = FROM_OCCASION[params.get("occasion") ?? ""];
+  const answers: FormState =
+    data.occasion || !pre ? data : { ...data, occasion: pre.occasion, weddingEvents: pre.weddingEvents };
+  const payload = { ...answers, dishes };
 
   // Move focus to the step's heading after each step change (not on first load).
   useEffect(() => {
@@ -146,6 +147,7 @@ export function EnquiryForm() {
     else sp.set("step", String(n));
     const qs = sp.toString();
     window.history.pushState(null, "", qs ? `?${qs}` : window.location.pathname);
+    notifySearch();
     setServerMessage("");
   };
 
@@ -242,14 +244,14 @@ export function EnquiryForm() {
                 type="radio"
                 required
                 options={OCCASIONS}
-                value={data.occasion}
+                value={answers.occasion}
                 onChange={(v) => {
                   set("occasion", v as string);
                   if (v !== "wedding") set("weddingEvents", []);
                 }}
                 error={err("occasion")}
               />
-              {data.occasion === "wedding" ? (
+              {answers.occasion === "wedding" ? (
                 <ChoiceGroup
                   base={base}
                   name="weddingEvents"
@@ -259,8 +261,12 @@ export function EnquiryForm() {
                   required
                   columns="grid-cols-2 sm:grid-cols-3"
                   options={WEDDING_EVENTS.map((v) => ({ value: v, label: v }))}
-                  value={data.weddingEvents}
-                  onChange={(v) => set("weddingEvents", v as string[])}
+                  value={answers.weddingEvents}
+                  onChange={(v) => {
+                    // keep a URL-preselected occasion once the guest starts choosing events
+                    setData((d) => ({ ...d, occasion: answers.occasion, weddingEvents: v as string[] }));
+                    setErrors((e) => ({ ...e, weddingEvents: undefined }));
+                  }}
                   error={err("weddingEvents")}
                 />
               ) : null}

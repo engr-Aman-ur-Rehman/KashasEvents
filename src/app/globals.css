@@ -288,6 +288,13 @@
     }
   }
 
+  /* Menu Builder: a newly chosen course fades and rises in. */
+  @media (prefers-reduced-motion: no-preference) {
+    .course-enter {
+      animation: rise-in 320ms var(--ease-saffron) both;
+    }
+  }
+
   /* Mobile menu: the panel unrolls from the top like a screen, then the
      links rise in one after another. Instant with reduced motion. */
   @keyframes menu-unroll {

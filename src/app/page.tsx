@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { occasions } from "@/lib/occasions";
 import { pageMetadata } from "@/lib/seo";
 import { CourseTimeline } from "@/components/sections/CourseTimeline";
 import { Hero } from "@/components/sections/Hero";
@@ -32,7 +33,7 @@ export default function Home() {
       <CourseTimeline />
       <LiveStations />
       <ServiceStyles />
-      <Occasions />
+      <Occasions occasions={occasions.map(({ id, name, detail, photo }) => ({ id, name, detail, photo }))} />
       <MenuPreview />
       <Trust />
       <HowItWorks />

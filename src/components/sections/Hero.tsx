@@ -28,10 +28,7 @@ export function Hero() {
     >
       {SHOW_HERO_ORNAMENT ? (
         <div className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
-          <WordOrnament
-            repeat={8}
-            className="absolute -inset-x-12 -inset-y-4 flex items-center text-base opacity-[0.07] md:text-lg"
-          />
+          <WordOrnament className="absolute inset-0 opacity-[0.07]" />
         </div>
       ) : null}
 

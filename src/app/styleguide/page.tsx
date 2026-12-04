@@ -13,7 +13,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { Section, type Tone } from "@/components/ui/Section";
 import { SpecialBadge } from "@/components/ui/SpecialBadge";
 import { TbcText } from "@/components/ui/TbcText";
-import { WordOrnament } from "@/components/ui/WordOrnament";
+import { WordOrnamentText } from "@/components/ui/WordOrnamentText";
 import { Wordmark } from "@/components/ui/Wordmark";
 
 export const metadata: Metadata = {
@@ -327,7 +327,7 @@ export default function StyleguidePage() {
               data-tone="ink"
               className="relative isolate overflow-hidden rounded-card px-6 py-20 text-center md:py-28"
             >
-              <WordOrnament
+              <WordOrnamentText
                 repeat={4}
                 className="absolute -inset-x-10 -inset-y-6 -z-10 flex items-center text-base opacity-[0.07] md:text-lg"
               />

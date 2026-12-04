@@ -5,6 +5,7 @@ import { taglines } from "@/data/site";
 import { photos } from "@/lib/images";
 import { JaaliPattern } from "@/components/ui/JaaliPattern";
 import { DoilyThali } from "@/components/ui/PlateFrame";
+import { WordOrnamentText } from "@/components/ui/WordOrnamentText";
 
 export const metadata: Metadata = { title: "Brand images", robots: { index: false, follow: false } };
 
@@ -15,6 +16,8 @@ export const metadata: Metadata = { title: "Brand images", robots: { index: fals
  *   #og          → public/og/kashas-events.jpg
  *   #icon        → src/app/icon.png, apple-icon.png, public/icon-192.png, icon-512.png
  *   #icon-small  → src/app/favicon.ico (16/32/48: bolder K, no keyline)
+ *   #ornament    → public/images/ornament/word-field.webp (black text here;
+ *                  the script turns it into gold on transparent)
  * The thalis sit at the edges so a centre-square crop (WhatsApp's small
  * preview) still shows the wordmark and the line, whole.
  */
@@ -56,6 +59,10 @@ export default function BrandImages() {
             Asian wedding &amp; event caterers
           </p>
         </div>
+      </div>
+
+      <div id="ornament" className="mt-10 w-[1600px] bg-white py-2 text-black">
+        <WordOrnamentText repeat={4} className="text-lg [&_p]:text-black" />
       </div>
 
       <div className="mt-10 flex gap-10 p-10">

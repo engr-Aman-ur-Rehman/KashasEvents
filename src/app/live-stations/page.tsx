@@ -147,7 +147,10 @@ export default function LiveStationsPage() {
             <nav aria-label="Stations on this page" className="mt-10 grid max-w-2xl gap-x-8 gap-y-6 sm:grid-cols-3">
               {groups.map((g) => (
                 <div key={g.id}>
-                  <a href={`#${g.id}`} className="eyebrow hover:text-parchment">
+                  <a
+                    href={`#${g.id}`}
+                    className="eyebrow inline-flex min-h-6 items-center hover:text-parchment active:opacity-70"
+                  >
                     {g.title}
                   </a>
                   <ul className="mt-2 space-y-1">

@@ -1,9 +1,9 @@
 "use client";
 
 import * as Dialog from "@radix-ui/react-dialog";
-import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 import { useCallback, useId, useRef, useState } from "react";
 import { menu } from "@/data/menu";
+import { cn } from "@/lib/cn";
 import { formatPounds, supplementPerGuest, type DietFilter as Filter } from "@/lib/menu-selection";
 import { Icon } from "@/components/ui/Icon";
 import { CourseNav } from "./CourseNav";
@@ -21,7 +21,8 @@ export function MenuBuilder() {
   const { selection, toggle, clear, announcement, notice, pulse } = useMenuSelection();
   const [active, setActive] = useState(menu[0].id);
   const [filter, setFilter] = useState<Filter>("all");
-  const reduce = useReducedMotion();
+  /** Only animate a course change the guest made, not the first render. */
+  const [switched, setSwitched] = useState(false);
   const base = useId();
   const top = useRef<HTMLDivElement>(null);
   const nav = useRef<HTMLDivElement>(null);
@@ -36,11 +37,16 @@ export function MenuBuilder() {
   /** Switch course; if the guest has scrolled down, bring the new course's top up under the sticky tabs. */
   const select = (id: string) => {
     setActive(id);
+    setSwitched(true);
     const el = top.current;
     if (!el) return;
     const header = document.getElementById("site-header")?.offsetHeight ?? 0;
     const y = el.getBoundingClientRect().top + window.scrollY - header - (nav.current?.offsetHeight ?? 0);
-    if (window.scrollY > y) window.scrollTo({ top: y, behavior: reduce ? "auto" : "smooth" });
+    if (window.scrollY > y)
+      window.scrollTo({
+        top: y,
+        behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+      });
   };
 
   return (
@@ -58,41 +64,36 @@ export function MenuBuilder() {
         >
           <div className="min-w-0">
             <DietFilter value={filter} onChange={setFilter} />
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.div
-                key={active}
-                role="tabpanel"
-                id={idFor(active).panel}
-                aria-labelledby={idFor(active).tab}
-                className="mt-8 md:mt-10"
-                initial={{ opacity: 0, y: reduce ? 0 : 12 }}
-                animate={{ opacity: 1, y: 0 }}
-                exit={{ opacity: 0, y: reduce ? 0 : -6 }}
-                transition={{ duration: reduce ? 0 : 0.32, ease: [0.22, 1, 0.36, 1] }}
-              >
-                <CoursePanel
-                  course={course}
-                  filter={filter}
-                  selection={selection}
-                  notice={notice?.courseId === course.id ? notice.message : null}
-                  onToggle={toggle}
-                />
-                {next ? (
-                  <button
-                    type="button"
-                    onClick={() => select(next.id)}
-                    className="group mt-12 inline-flex min-h-12 items-center gap-3 border-t border-(--line) pt-6 text-left"
-                  >
-                    <span className="text-small text-(--fg-muted)">Next course</span>
-                    <span className="font-display text-[1.5rem] font-bold">{next.title}</span>
-                    <Icon
-                      name="arrow"
-                      className="text-(--accent-text) transition-transform duration-(--duration-quick) group-hover:translate-x-1"
-                    />
-                  </button>
-                ) : null}
-              </motion.div>
-            </AnimatePresence>
+            {/* key: a new course mounts fresh, and .course-enter fades it in (CSS, off with reduced motion) */}
+            <div
+              key={active}
+              role="tabpanel"
+              id={idFor(active).panel}
+              aria-labelledby={idFor(active).tab}
+              className={cn("mt-8 md:mt-10", switched && "course-enter")}
+            >
+              <CoursePanel
+                course={course}
+                filter={filter}
+                selection={selection}
+                notice={notice?.courseId === course.id ? notice.message : null}
+                onToggle={toggle}
+              />
+              {next ? (
+                <button
+                  type="button"
+                  onClick={() => select(next.id)}
+                  className="group mt-12 inline-flex min-h-12 items-center gap-3 border-t border-(--line) pt-6 text-left"
+                >
+                  <span className="text-small text-(--fg-muted)">Next course</span>
+                  <span className="font-display text-[1.5rem] font-bold">{next.title}</span>
+                  <Icon
+                    name="arrow"
+                    className="text-(--accent-text) transition-transform duration-(--duration-quick) group-hover:translate-x-1"
+                  />
+                </button>
+              ) : null}
+            </div>
           </div>
 
           {/* Desktop: sticky side panel */}

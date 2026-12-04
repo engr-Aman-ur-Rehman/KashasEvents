@@ -3,7 +3,7 @@
 Claude Code adds to this list whenever it uses a placeholder. Get these answered before launch.
 
 ## Contact & brand
-- [ ] Kashas Events phone, WhatsApp and email
+- [x] Kashas Events phone, WhatsApp and email: 07931 813422 and contact@kashasroyal.com (Dec 2026). A kashasevents.com address later?
 - [ ] Logo files (SVG preferred). Until then we use a typographic wordmark.
 - [ ] Social handles for Kashas Events
 - [x] ~~Urdu word دعوت as ornament~~: dropped (competitor name). Replaced by taste · tradition · service in eight languages
@@ -19,7 +19,7 @@ Claude Code adds to this list whenever it uses a placeholder. Get these answered
 - [ ] Do you supply waiting staff, crockery, cutlery, chafing dishes, tables/linen?
 - [ ] Do you need a kitchen at the venue, or do you bring mobile cooking equipment?
 - [ ] Is the tasting free or chargeable? Does it count towards the booking?
-- [ ] Service radius and any travel charges
+- [x] Service radius: anywhere in England and Wales (Dec 2026). Travel charges: see below
 - [ ] Which religious/community events and wake receptions should be listed?
 - [ ] Approve the menu spelling corrections (docs/CONTENT.md §4)
 - [ ] How many standard **mains, rice, naan and desserts** does a standard menu include? (Only Starters has a rule: "any 3". The Menu Builder treats the others as unlimited for now.)
@@ -89,4 +89,10 @@ Claude Code adds to this list whenever it uses a placeholder. Get these answered
 - [ ] Search: once live, add the site to Google Search Console and submit https://kashasevents.com/sitemap.xml
 - [ ] Google Business Profiles for the Romford and Croydon kitchens (the structured data on the site matches these addresses)
 - [ ] Kashas Events social profiles (Instagram etc.), to add to the structured data and footer
+
+## Final review before launch (Dec 2026)
+- [ ] Menu PDF: the download is 9.7 MB, slow on a phone over 4G. A smaller web version (under 2 MB) would help; we can compress the current one if you're happy with that
+- [ ] Live-station stand-in photos (`public/images/stock/`) still need replacing with your own; each is labelled "Illustrative photo" with its credit until then
+- [ ] The jalebi video on /live-stations now has a pause button (accessibility rule for moving content). A cleaner clip without the purple cast would look better
+- [ ] Before launch: Resend key and verified domain, privacy notice details, the 24-hour reply promise, and the Instagram handle (all listed above) are the items still showing [TBC] or blocking email
 

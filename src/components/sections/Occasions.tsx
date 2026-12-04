@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useId, useRef, useState, type KeyboardEvent } from "react";
-import { occasions } from "@/lib/occasions";
+import type { Photo } from "@/lib/images";
 import { cn } from "@/lib/cn";
 import { TbcText } from "@/components/ui/TbcText";
 
@@ -12,7 +12,15 @@ import { TbcText } from "@/components/ui/TbcText";
  * occasion, and the photograph beside it changes. Photos are stacked and
  * cross-fade; the description opens under the chosen name.
  */
-export function Occasions() {
+/** Just what the tabs show; the page passes these in so the menu data stays off the client. */
+export interface OccasionTab {
+  id: string;
+  name: string;
+  detail: string | null;
+  photo: Photo;
+}
+
+export function Occasions({ occasions }: { occasions: OccasionTab[] }) {
   const [active, setActive] = useState(0);
   const base = useId();
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
